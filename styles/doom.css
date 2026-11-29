@@ -9,17 +9,12 @@ html {
 }
 
 body {
-  /* background-color: #f3e9cf;
-  background-image: url("../images/paper2.jpg");
-  background-repeat: repeat;
-  background-blend-mode: multiply;
-  background-size:100%; */
-  background-color: rgb(233, 231, 231);
-  margin:0 1rem;
+  background-color: var(--page-bg);
+  margin:0 var(--space-2);
   display: flex;
   flex-direction: column;
-  gap:1rem;
-  font-family: 'anime',sans-serif;
+  gap:var(--space-2);
+  font-family: 'Anime',sans-serif;
   position:relative;
   border:3px solid black
 }
@@ -39,22 +34,18 @@ body {
 .flip-page.is-flipping {
   will-change: transform;
   backface-visibility: hidden;
-  background-color: #f3e9cf;
-  background-image: url("../images/paper2.jpg");
-  background-size: var(--paper-w) auto;
-  background-position: 0 var(--paper-y);
-  background-blend-mode: multiply;
+  background-color: var(--page-bg); /* same plain colour as the body, so the turning page has no texture */
 }
 
 
 
 .flip-wrap + .flip-wrap .flip-page,
 .flip-wrap + :not(.flip-wrap) {
-  padding-top: var(--page-top-space, 4rem);
+  padding-top: var(--page-top-space, var(--space-6));
 }
 
 .text {
-  font-size: var(--text);
+  font-size: var(--fs-body);
   text-align:center;
   line-height: 1.5rem;
 
@@ -70,37 +61,63 @@ body {
 
 @font-face {
   font-family: "Anime";
-  src: url("../font/animeace2_reg.woff2") format("truetype");
+  src: url("../font/animeace2_reg.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Anime-italic";
-  src: url("../font/animeace2_ital.woff2") format("truetype");
+  font-family: "Anime";
+  src: url("../font/animeace2_ital.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Anime-bold";
-  src: url("../font/animeace2_bld.woff2") format("truetype");
+  font-family: "Anime";
+  src: url("../font/animeace2_bld.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --sub-min: 1rem;
-  --sub-max: 2rem;
-  --sub-heading: clamp(var(--sub-min), 2.5vw, var(--sub-max));
-  --text:1rem;
-  --gray:#aaaaaa;
-  --dark-green:#11312C;
-  --white:#F4F4F4;
-  --light-green:#219f21; 
+  /* colours */
+  --ink: #11312C;
+  --cream: #f3e9cf;
+  --page-bg: rgb(233, 231, 231);
+  --red: #cf0000;
+  --gray: #aaaaaa;
+  --white: #F4F4F4;
+  --light-green: #219f21;
+  --dark-green: var(--ink);
+
+  /* type scale: body, then four heading levels (fluid between phone and desktop) */
+  --fs-body: 1rem;
+  --fs-small: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
+  --fs-h4: clamp(1.2rem, 1.05rem + 0.4vw, 1.4rem);
+  --fs-h3: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+
+  /* breakpoints (CSS media queries cannot use variables, so these are written out):
+       phone  = 768px  (max-width)
+       tablet = 1115px (max-width)
+     scripts/*.js and the <picture> sources in the HTML use the same two numbers. */
+
+  /* spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 5rem;
+  --space-8: 6rem;
+  --space-9: 8rem;
+  --space-10: 10rem;
 }
 
 img {
@@ -119,12 +136,13 @@ img {
 }
 
 .body > div {
-  margin:0 2rem 5rem 2rem;
+  margin:0 var(--space-4) var(--space-7) var(--space-4);
 
 }
 
 .doomsday-svg {
-  width:20rem
+  width:20rem;
+  max-width:100%
 }
 
 .doomsday-svg svg {
@@ -141,7 +159,7 @@ img {
 
 .hl {
   font-weight: 600;
-  color:var(--light-green);
+  color:#0d750d; /* darker green: 4.7:1 on the page background (the old light green was 2.8:1) */
 
   cursor: pointer;
 }
@@ -149,20 +167,20 @@ img {
 a,.category {
   cursor: pointer;
   text-decoration: none;
-  color:#11312C;
+  color:var(--ink);
   transition: color 0.15s ease-in;
 }
 
 .category.current {
-  color:#cf0000
+  color:var(--red)
 }
 
 a:hover,.category:hover {
-  color:#cf0000
+  color:var(--red)
 }
 
 .category:active{
-  color:#cf0000
+  color:var(--red)
 }
 
 
@@ -172,7 +190,7 @@ li {
 
 .menu {
   display: none;
-  padding-top:1rem;
+  padding-top:var(--space-2);
   
 }
 
@@ -181,26 +199,21 @@ li {
 }
 
 .caption {
-    margin-top: 0.8rem;
+    margin-top: var(--space-2);
     text-align: center;
-    font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
+    font-size: var(--fs-small);
     font-weight: 500;
 }
 
 .menu.visible {
   flex-direction:column;
   display: flex;
-  padding:0 1rem;
+  padding:0 var(--space-2);
   position:fixed;
   inset: 0;
   z-index: 200;
   color:black;
-  /* background-color: #f3e9cf;
-  background-image: url("../images/paper2.jpg");
-  background-repeat: repeat;
-  background-blend-mode: multiply;
-  background-size:100%; */
-  background-color: rgb(233, 231, 231);
+  background-color: var(--page-bg);
 }
 
 .menu-header {
@@ -212,7 +225,7 @@ li {
   border-top:none;
   border-bottom:3px solid black;
   align-items: center;
-  margin-bottom:10rem;
+  margin-bottom:var(--space-10);
   
 }
 
@@ -224,32 +237,46 @@ li {
 .menu-body {
   display: flex;
   flex-direction: column;
-  gap:1rem;
+  gap:var(--space-2);
   
 }
 
 .menu-button,
-.header-right button,
 .contents-btn {
   background-color: transparent;
   cursor: pointer;
   display: flex;
   align-items: center;
   border:none;
-  outline:none
+  padding:0;
 }
 
-.menu-button,
-.header-right button {
-  color:black;
-  font-family: 'anime',sans-serif;
+.menu-button:focus-visible,
+.contents-btn:focus-visible,
+.close-button:focus-visible,
+.menu-link:focus-visible {
+  outline:3px solid var(--red);
+  outline-offset:3px;
+}
 
+.menu-button {
+  color:black;
+  font-family: 'Anime',sans-serif;
+}
+
+.noscript-nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-2);
+  background:var(--page-bg);
+  font-family:'Anime',sans-serif;
 }
 
 
 .contents-btn{
   color:black;
-  font-family: 'anime',sans-serif;
+  font-family: 'Anime',sans-serif;
   font-weight:bold;
   font-size:1.2rem;
   align-self: flex-end;
@@ -260,7 +287,7 @@ li {
 }
 
 .menu ul {
-  padding-left:1rem;
+  padding-left:var(--space-2);
   display: none;
   
 }
@@ -270,7 +297,7 @@ li {
 }
 
 .menu ul li {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-2);
 }
 
 .close-button {
@@ -279,7 +306,7 @@ li {
   cursor: pointer;
   display: flex;
   align-items: center;
-  font-family: 'anime',sans-serif;
+  font-family: 'Anime',sans-serif;
   font-weight: bold;
   font-size:1.2rem
 }
@@ -304,48 +331,17 @@ li {
   height:2.8rem;
   z-index: 100;
   color:white;
-  padding:0 3rem;
+  padding:0 var(--space-5);
   display: flex;
   width: 100%;
   /* align-items: flex-end; */
   justify-content: flex-end;
-  margin-bottom:2rem
+  margin-bottom:var(--space-4)
  
 }
 
-.dropdown {
-  background-color:#11312c82;
-  top:2.8rem;
-  left:0;
-  padding-top:3rem;
-  padding-left:57rem;
-  padding-bottom:1.5rem;
-  width:100%;
-  position:fixed;
-  z-index:1000;
-  opacity:0;
-  visibility: hidden;
-  transition:opacity 0.25s ease,visibility 0.25s ease;
-}
 
 
-
-.dropdown.visible {
- 
-  opacity: 1;
-  visibility:visible;
-}
-
-.panel  {
-  display: none;
-}
-
-.panel.active  {
-  display: block;
-  gap:2.5rem;
-  display: flex;
-  list-style: none;
-}
 
 ul {
   list-style: none;
@@ -353,32 +349,21 @@ ul {
 }
 
 ul li {
-  margin-bottom: 0.8rem;
+  margin-bottom: var(--space-2);
 }
 
 li {
   color:white
 }
 
-.header-right {
-  display: flex;
-  gap:1.5rem;
-  border: none;
-  font-family:'comic',sans-serif;
 
-}
-
-.header-right > a {
-  cursor: pointer;
-
-}
 
 
 
 
 
 .halftone-box {
-  margin-bottom:2rem
+  margin-bottom:var(--space-4)
 }
 
 .hero {
@@ -387,7 +372,7 @@ li {
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding-top:4rem
+  padding-top:var(--space-6)
 
 }
 
@@ -396,11 +381,11 @@ li {
 .intro-page {
   display: grid;
   grid-template-columns: repeat(2,1fr);
-  gap:1rem;
-  height:35rem;
-  margin:0 1.9rem 6rem 1.9rem;
+  gap:var(--space-2);
+  min-height:35rem;
+  margin:0 var(--space-4) var(--space-8) var(--space-4);
   justify-content: center;
-  padding:0 1rem
+  padding:0 var(--space-2)
 }
 
 .intro-page > div {
@@ -418,7 +403,7 @@ li {
   display: flex;
   font-size: 3rem;               /* numbers and ":" separators */
   line-height: 1;
-  gap:2rem;
+  gap:var(--space-4);
 
 }
 
@@ -434,7 +419,7 @@ li {
 
 .page :first-child {
   font-family: 'comic',sans-serif;
-  margin-bottom:0.5rem
+  margin-bottom:var(--space-1)
 }
 
 .page :nth-child(2) {
@@ -448,7 +433,7 @@ li {
   cursor: pointer;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-2);
   border-radius: 0.5rem;
   border:3px solid white
 }
@@ -492,9 +477,8 @@ li {
 }
 
 .doom-primer {
-  font-size: clamp(1.75rem, 2.5vw + 1rem, 4rem);
-  text-wrap: balance; /* wraps evenly instead of overflowing */
   font-family: 'comic',sans-serif;
+  font-weight: normal;
 
 }
 
@@ -502,9 +486,9 @@ li {
   display: flex;
   flex-direction:column;
   align-items: center;
-  margin-bottom: 2rem;
-  padding:3rem 2rem 3rem 2rem ;
-  gap:2rem
+  margin-bottom: var(--space-4);
+  padding:var(--space-5) var(--space-4) var(--space-5) var(--space-4) ;
+  gap:var(--space-4)
 }
 
 .description {
@@ -519,7 +503,7 @@ li {
   width:100%;
   display: flex;
   grid-template-rows: 1rem 4rem;
-  gap:1rem;
+  gap:var(--space-2);
   height:35rem;
   align-items:center;
   height: auto;
@@ -570,7 +554,7 @@ li {
   flex-direction:column;
   align-items: center;
   color:var(--dark-green);
-  gap:2rem;
+  gap:var(--space-4);
   justify-content: center;
 }
 
@@ -586,7 +570,7 @@ li {
 
 .summary {
   border:1px solid black;
-  padding:1rem 0;
+  padding:var(--space-2) 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -595,19 +579,29 @@ li {
 
 
 
+/* Headings: one scale for the whole site (sizes come from the tokens above) */
+h1, h2, h3, h4 {
+  font-weight: bold;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: break-word; /* long words never push the page wider than the screen */
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+
 .sub-heading {
   font-family:'Anime',sans-serif;
-  font-size:var(--sub-heading);
-  margin-bottom:2rem;
+  margin-bottom:var(--space-4);
   scroll-margin-top: 5rem;
-  font-weight:bold
 }
 
 .summary-text {
   
   max-width: 60ch;
   text-align: center;
-  padding:0 0.5rem
+  padding:0 var(--space-1)
 }
 
 .doom-reason-el {
@@ -617,12 +611,12 @@ li {
   color:var(--dark-green);
   position:relative;
 
-  margin-bottom:2rem
+  margin-bottom:var(--space-4)
 }
 
 .doomsday-reason {
-  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
   font-family: 'comic',sans-serif;
+  font-weight: normal;
   line-height: 1;
   text-align: center;
   height: auto;
@@ -635,7 +629,7 @@ li {
 }
 
 .loki .text {
-  margin-bottom:2.5rem
+  margin-bottom:var(--space-5)
 }
 
 
@@ -644,7 +638,7 @@ li {
 .steve {
   display: flex;
   flex-direction: column;
-  padding:0 1rem 1.5rem  1rem;
+  padding:0 var(--space-2) var(--space-3)  var(--space-2);
   align-items: center;
 
 }  
@@ -652,7 +646,7 @@ li {
 .steve-hero {
   display: flex;
   width:100%;
-  margin-bottom:2rem
+  margin-bottom:var(--space-4)
 }
 
 .steve-header-img-container {
@@ -671,7 +665,7 @@ li {
   justify-content: center;
   height: 100vh;
  
-  padding: 0 1rem;
+  padding: 0 var(--space-2);
   position: sticky;
   top: 0;
   overflow: hidden;
@@ -685,7 +679,7 @@ li {
 }
 
 .gallery-item .caption {
-  margin-top: 0.8rem;
+  margin-top: var(--space-2);
   text-align: center;
   font-size: 0.9rem;
   font-weight:500
@@ -719,16 +713,16 @@ li {
 }
 
 section {
-  margin-bottom:2rem;
+  margin-bottom:var(--space-4);
 }
 
 .x-men-hero {
   display: flex;
   width:100%;
-  margin-bottom:2rem;
+  margin-bottom:var(--space-4);
   flex-direction: column;
   align-items:center;
-  gap:1rem
+  gap:var(--space-2)
 }
 
 .x-men .sub-heading {
@@ -740,11 +734,11 @@ section {
   width:95%;
   height:auto;
   margin:0 auto;
-  margin-bottom:1rem
+  margin-bottom:var(--space-2)
 }
 
 .x-men-hero .text {
-  padding:0 2rem;
+  padding:0 var(--space-4);
   align-self:center
 
 }
@@ -754,7 +748,7 @@ section {
   --n: 3; /* JS overwrites this with the real image count */
   width: 100%;
   position: relative;
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-5);
 
 }
 
@@ -791,8 +785,12 @@ section {
 .x-men-gallery .xmg-right { --dir: 1; }
 
 .x-men-gallery .xmg-item img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;    /* no cropping, natural aspect ratio */
+  /* never taller than the screen, so the caption underneath always stays visible */
+  max-height: calc(100dvh - 8rem);
+  margin-inline: auto;
   display: block;
 }
 
@@ -804,7 +802,7 @@ section {
   margin: 0 auto;          /* centres the block under the image */
   width: max-content;
   max-width: min(90%, 700px);
-  padding: 0.75rem 1rem;
+  padding: var(--space-2) var(--space-2);
   text-align: center;
   font-weight:500;
   font-size:0.9rem
@@ -818,7 +816,7 @@ section {
 .fantastic-4-hero {
     display: flex;
     width: 100%;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-4);
     flex-direction: column;
 
 }
@@ -828,18 +826,18 @@ section {
     width: 95%;
     height: auto;
     margin: 0 auto;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-2);
 }
 
 .fantastic-4-hero .text,
  .fantastic-4{
-  padding:0 2rem
+  padding:0 var(--space-4)
 }
 
 .fantastic-4-gallery > div {
   display: flex;
   flex-direction: column;
-  margin-bottom:2rem
+  margin-bottom:var(--space-4)
 }
 
 
@@ -847,7 +845,7 @@ section {
 
   width:100%;
   aspect-ratio: 12/5;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-2);
 }
 
 .latveria-container .text {
@@ -869,22 +867,22 @@ section {
 }
 
 .timeline-n-multiverse ,.loki{
-  padding:0 2rem;
-  margin-bottom:2rem
+  padding:0 var(--space-4);
+  margin-bottom:var(--space-4)
 }
 
 .timeline-n-multiverse .sub-heading ,
 .loki .sub-heading
 {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-4);
 }
 
 .loki {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom:4rem;
+  margin-bottom:var(--space-6);
 
 }
 
@@ -895,14 +893,14 @@ section {
 
 .loki-gets-captured {
 
-  margin-bottom:2rem
+  margin-bottom:var(--space-4)
 }
 
 
 .loki-tessaract-image-container {
   width:95%;
   height:auto;
-  margin-bottom:3rem;
+  margin-bottom:var(--space-5);
 
 }
 
@@ -921,16 +919,16 @@ section {
 
 .loki-n-tva .caption {
   align-self: center;
-  padding-left:1rem
+  padding-left:var(--space-2)
 }
 
 .sacred-timeline {
-  margin-bottom:3rem
+  margin-bottom:var(--space-5)
 }
 
 
 .patric-stewart-page {
-  padding:0 2rem;
+  padding:0 var(--space-4);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -941,11 +939,11 @@ section {
 }
 
 .patric-stewart-page {
-  padding-top:3.5rem
+  padding-top:var(--space-6)
 }
 
 .wanda {
-  margin-top:3rem
+  margin-top:var(--space-5)
 }
 
 .spider-man,.spiderman-img-grid ,.wanda ,.wanda-img-grid{
@@ -955,7 +953,7 @@ section {
 }
 
 .spiderman-img-grid,.wanda-img-grid {
-  gap:1rem;
+  gap:var(--space-2);
   align-self: stretch;
 
 }
@@ -968,7 +966,7 @@ section {
 .spider-man .text,
  .wanda .text{
   text-align: center;
-  margin-bottom:1.5rem
+  margin-bottom:var(--space-3)
 
 }
 
@@ -990,37 +988,17 @@ section {
 
 
 
-.grain-box,
 .bubble {
   position: relative;
 }
 
 @media (max-width:1115px) {
-  .ham-button {
-    display: block;
-    border: none;
-    background-color: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-  }
-  .header-right {
-    display: none;
-    
-  }
   .microsite.portrait {
     display: block;
   }
 
   .microsite.desk {
     display: none;
-  }
-
-  .countdown {
-    bottom: 5%;
-    left:50%;
-    transform: translateX(-50%);
-    font-size:8cqw;
   }
 
   .doomsday-svg {
@@ -1073,8 +1051,8 @@ section {
 .steve-hero {
   flex-direction: column;
   align-items:center;
-  gap:1rem;
-  margin-bottom:2rem
+  gap:var(--space-2);
+  margin-bottom:var(--space-4)
 }
 
 
@@ -1138,8 +1116,237 @@ section {
   }
 
   .frank-n-doom-container .text {
-    margin-top:1rem;
+    margin-top:var(--space-2);
     text-align: center;
   }
 
+}
+
+
+/* Page structure helpers */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 3000;
+  padding: var(--space-1) var(--space-2);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+  color: var(--cream);
+}
+
+
+/* ---------- Utilities (replace the old inline styles) ---------- */
+.flex { display: flex; }
+.col { flex-direction: column; }
+.items-center { align-items: center; }
+.self-center { align-self: center; }
+.row-center { display: flex; justify-content: center; }
+.col-center { display: flex; flex-direction: column; align-items: center; }
+.col-middle { display: flex; flex-direction: column; justify-content: center; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.mt-4 { margin-top: var(--space-4); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-7 { margin-bottom: var(--space-7); }
+.w-full { width: 100%; }
+.w-60 { width: 60%; }
+.w-70 { width: 70%; }
+.ch-40 { width: 40ch; max-width: 100%; }
+.ch-50 { width: 50ch; max-width: 100%; }
+.ch-60 { width: 60ch; max-width: 100%; }
+.img-10 { width: 10rem; max-width: 100%; }
+.img-20 { width: 20rem; max-width: 100%; }
+.img-25 { width: 25rem; max-width: 100%; }
+.img-50 { width: 50rem; max-width: 100%; }
+.flip-x { transform: scaleX(-1); }
+.rel { position: relative; }
+.svg-defs { position: absolute; }
+
+/* story colours, one per character section */
+.color-loki { color: #13631A; }
+.color-steve { color: #EC2004; }
+.color-xmen { color: #02287B; }
+.color-spider { color: #D40317; }
+.color-wanda { color: #7e0412; }
+.color-f4 { color: #158FD4; }
+
+/* ---------- Index page pieces that used to be inline ---------- */
+.tagline {
+  font-family: 'Anime', sans-serif;
+  font-weight: bold;
+  font-size: var(--fs-h3);
+  margin-bottom: var(--space-4);
+}
+
+.ms-mins-greeting-img {
+  position: absolute;
+  top: 10rem;
+  width: 15rem;
+  transform: scaleX(-1);
+}
+
+.countdown {
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.spot-left { position: absolute; top: 19rem; left: 3rem; width: 15rem; }
+.spot-mid { position: absolute; top: 19rem; left: 38%; width: 15rem; }
+
+
+/* ---------- Tablet and phone (up to 1115px): the hero goes back into the normal flow ---------- */
+@media (max-width: 1115px) {
+  /* the logo sits over the bottom of the hero picture */
+  .hero { position: relative; }
+
+  .intro-page > .rel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .countdown,
+  .comic-box--floating,
+  .spot-left,
+  .spot-mid,
+  .ms-mins-greeting-img {
+    position: static;
+    transform: none;
+  }
+
+  /* bubbles stay "relative" so the drawn outline keeps lining up with them */
+  .bubble--intro,
+  .bubble--reason {
+    position: relative;
+    inset: auto;
+  }
+
+  .bubble--note {
+    --width: min(25rem, 100%);
+    --height: auto;
+    --margin: 0.5em 0 1.5em;
+    max-width: 100%;
+  }
+
+  .ms-mins-greeting-img { width: 10rem; transform: scaleX(-1); }
+  .spot-left,
+  .spot-mid { width: 10rem; }
+  .countdown { font-size: clamp(1.5rem, 4.2vw, 3rem); gap: var(--space-1); }
+  .comic-box--floating { width: auto; }
+}
+
+/* ---------- Phone (up to 768px) ---------- */
+@media (max-width: 768px) {
+  /* nothing may be wider than the screen */
+  .comic-box { max-width: 100%; }
+  .comic-box--w-wide { --box-width: 100%; }
+
+  /* index: the hero panels stack */
+  .intro-page {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    margin: 0 0 var(--space-8);
+    padding: 0;
+  }
+
+  .bubble--note { --width: 100%; }
+  .countdown { font-size: clamp(1.25rem, 6.5vw, 2rem); }
+  .time-grid > div:last-child { font-size: 0.65rem; }
+
+  /* story rows (picture + text) stack */
+  .flex { flex-direction: column; align-items: center; }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .w-60, .w-70 { width: 100%; }
+  .ch-40, .ch-50, .ch-60 { width: 100%; }
+  .comic-box--w-20ch,
+  .comic-box--w-30ch,
+  .comic-box--w-70,
+  .comic-box--w-full { --box-width: 100%; }
+}
+
+
+/* ---------- Changes after review ---------- */
+
+/* Miss Minutes cut-outs have no frame, and sit centred when they are on their own */
+.ms-mins {
+  border: 0;
+  border-radius: 0;
+  margin-inline: auto;
+}
+
+/* First intro panel: Miss Minutes and her speech bubble are centred in the panel at every width */
+.intro-page > .rel:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+
+.intro-page > .rel:first-child .bubble--intro {
+  position: relative;
+  inset: auto;
+  --width: min(25rem, 100%);
+  --height: auto;
+  --margin: 0.5em 0 1.5em;
+  max-width: 100%;
+}
+
+.intro-page > .rel:first-child .ms-mins-greeting-img {
+  position: static;
+  width: clamp(8rem, 40%, 15rem);
+  transform: scaleX(-1);
+}
+
+/* picture and text box side by side become one above the other */
+@media (max-width: 1115px) {
+  .stack-tablet {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stack-tablet > * { align-self: center; }
+}
+
+/* Phone: pictures that are stacked use their own size, but never wider than the screen.
+   Big pictures fill the width; small ones sit centred. */
+@media (max-width: 768px) {
+  .teams-page img:not(.ms-mins),
+  .patrick-stewart-page img,
+  .flex img:not(.ms-mins) {
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+.hl:focus-visible {
+  outline:3px solid var(--red);
+  outline-offset:2px;
+}
+
+.comic-box--text-light .hl {
+  color:#6fdc6f; /* light highlight on dark boxes */
 }

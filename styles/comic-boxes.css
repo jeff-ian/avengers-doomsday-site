@@ -4,9 +4,9 @@
   padding: var(--padding, 1.5em 3em);
 
   overflow: hidden;
-  border: var(--border-width, 4px) solid var(--border, #11312C);
-  box-shadow: var(--shadow, 8px) var(--shadow, 8px) 0 var(--border, #11312C);
-  color: var(--text, #11312C);
+  border: var(--border-width, 4px) solid var(--border, var(--ink));
+  box-shadow: var(--shadow, 8px) var(--shadow, 8px) 0 var(--border, var(--ink));
+  color: var(--text, var(--ink));
   text-align: center;
   transform: skewX(var(--slant, -15deg));
 
@@ -37,42 +37,78 @@
 
 
 
-.grain-box {
+/* Comic box: a coloured text box with a fine dot grain and a solid border.
+   Pick a colour with comic-box--<colour>; the other modifiers are optional. */
+.comic-box {
+  --box-color: var(--ink);
+  --box-text: black;
+  --box-border: white;
+  --box-grain: 1px;
+  position: relative;
   box-sizing: border-box;
-  width: var(--width, auto);
-  height: var(--height, auto);
   display: inline-block;
-  padding: var(--padding, 1em 1.4em);
-  color: var(--text, #11312C);
-  border: none;
-  box-shadow: none;
-  border-radius: var(--radius, 10px);
-  background-color: var(--bg, #f3e9cf);
+  width: var(--box-width, auto);
+  padding: 1em 1.4em;
+  margin-bottom: var(--space-4, var(--space-4));
+  color: var(--box-text);
+  border: 3px solid var(--box-border);
+  border-radius: 10px;
+  background-color: var(--cream);
   background-image:
-    radial-gradient(circle, var(--dot, #11312C) var(--dot-size, 0.5px), transparent calc(var(--dot-size, 0.5px) + 0.4px)),
-    radial-gradient(circle, var(--dot, #11312C) var(--dot-size, 0.5px), transparent calc(var(--dot-size, 0.5px) + 0.4px));
-  background-size: var(--grain, 4px) var(--grain, 4px);
-  background-position: 0 0, calc(var(--grain, 4px) / 2) calc(var(--grain, 4px) / 2);
+    radial-gradient(circle, var(--box-color) 0.4px, transparent 0.8px),
+    radial-gradient(circle, var(--box-color) 0.4px, transparent 0.8px);
+  background-size: var(--box-grain) var(--box-grain);
+  background-position: 0 0, calc(var(--box-grain) / 2) calc(var(--box-grain) / 2);
 }
 
-.grain-box > :not(.stroke):first-of-type { margin-top: 0; }
-.grain-box > :last-child { margin-bottom: 0; }
+.comic-box > :first-child { margin-top: 0; }
+.comic-box > :last-child { margin-bottom: 0; }
 
-.grain-box > .stroke {
+/* colour of the grain */
+.comic-box--ink      { --box-color: #11312C; }
+.comic-box--green    { --box-color: #219F21; }
+.comic-box--orange   { --box-color: #EC2004; }
+.comic-box--amber    { --box-color: #dd9e0c; }
+.comic-box--red      { --box-color: #D40317; }
+.comic-box--maroon   { --box-color: #7e0412; }
+.comic-box--gray     { --box-color: gray; }
+.comic-box--blue     { --box-color: #1849CA; }
+.comic-box--slate    { --box-color: #404B56; }
+.comic-box--black    { --box-color: black; }
+.comic-box--yellow   { --box-color: #FFCC00; }
+.comic-box--midnight { --box-color: #0F011E; }
+.comic-box--teal     { --box-color: #06292D; }
+.comic-box--sky      { --box-color: #158FD4; }
+.comic-box--silver   { --box-color: #AAAAAA; }
+
+/* text colour (black is the default) */
+.comic-box--text-light { --box-text: white; }
+.comic-box--text-ink   { --box-text: #11312C; }
+.comic-box--text-green { --box-text: #219F21; }
+.comic-box--text-sky   { --box-text: #158FD4; }
+
+/* border colour (white is the default) */
+.comic-box--border-black  { --box-border: black; }
+.comic-box--border-ink    { --box-border: #11312C; }
+.comic-box--border-yellow { --box-border: #FFCC00; }
+
+/* width (auto is the default) */
+.comic-box--w-20ch { --box-width: 20ch; }
+.comic-box--w-30ch { --box-width: 30ch; }
+.comic-box--w-70   { --box-width: 70%; }
+.comic-box--w-full { --box-width: 100%; }
+.comic-box--w-wide { --box-width: 150%; }
+
+/* grain size, padding, spacing and placement */
+.comic-box--grain-2  { --box-grain: 2px; }
+.comic-box--grain-10 { --box-grain: 10px; }
+.comic-box--compact  { padding: 0.5em 1.4em; }
+.comic-box--flush    { margin-bottom: 0; }
+.comic-box--align-start { align-self: flex-start; }
+.comic-box--floating {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  filter: var(--wobble, url(#light));
-}
-
-.grain-box .stroke rect {
-  stroke: var(--border, #11312C);
-  stroke-width: var(--border-width, 3px);
-  rx: var(--radius, 10px);
-  stroke-dasharray: none;
+  right: 5rem;
+  top: 13rem;
 }
 
 
@@ -87,7 +123,7 @@
   margin: var(--margin, 1em 1em 2em 2em);
   padding: var(--pad-y, 1em) var(--pad-x, 1.4em);
   padding-bottom: calc(var(--pad-y, 1em) + var(--tail, 24px));
-  color: var(--text, #11312C);
+  color: var(--text, var(--ink));
 }
 
 .bubble > .bubble-svg {
@@ -103,3 +139,40 @@
 }
 
 .bubble > p { margin: 0; }
+
+/* Speech bubbles used on the index page (settings that used to be inline) */
+.bubble--note {
+  --bg: #ffffff;
+  --dot: #11312C;
+  --halftone: #11312C;
+  --border: #11312C;
+  --text: #11312C;
+  --border-width: 3px;
+  --radius: 16px;
+  --tail: 24px;
+  --grain: 10px;
+  --dot-size: 0.2px;
+  --halftone-gap: 7px;
+  --halftone-size: 1.3px;
+  --halftone-offset: 14px;
+  --width: 25rem;
+}
+
+.bubble--intro {
+  --pad-x: 1.4em;
+  --pad-y: 1em;
+  --margin: 1rem;
+  --height: 10rem;
+  position: absolute;
+  right: 2rem;
+}
+
+.bubble--reason {
+  --pad-x: 1rem;
+  --pad-y: 0.6rem;
+  --margin: 1em 1em 2em 2em;
+  --height: 12rem;
+  position: absolute;
+  left: 50%;
+  top: 5rem;
+}

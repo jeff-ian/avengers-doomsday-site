@@ -7,7 +7,7 @@
   gallery.style.setProperty('--n', n);
 
   const HOLD = 0.2;            // pause on each image (in transition lengths)
-  const MOBILE_MAX = 768;      // px
+  const PHONE_MAX = 768;       // px, same phone breakpoint as the CSS
   const STEP_VH_DESKTOP = 65; // scroll needed per step on desktop
   const STEP_VH_MOBILE = 40;   // scroll needed per step on mobile
   const SNAP_DELAY = 120;      // ms of no scrolling before it snaps
@@ -19,7 +19,7 @@
   let currentP = 0;
 
   function setHeight() {
-    const stepVh = window.innerWidth <= MOBILE_MAX ? STEP_VH_MOBILE : STEP_VH_DESKTOP;
+    const stepVh = window.innerWidth <= PHONE_MAX ? STEP_VH_MOBILE : STEP_VH_DESKTOP;
     gallery.style.height = `${total * stepVh + 100}dvh`;
   }
 

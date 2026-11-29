@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fan-made primer for Avengers: Doomsday: the Doom story so far, the heroes, and how the multiverse collides.">
   <title>Comic Doom</title>
   <link rel="stylesheet" href="./styles/comic-boxes.css">
   <link rel="stylesheet" href="./styles/doom.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg width="0" height="0" class="svg-defs">
     <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="shape"/>
       <feDisplacementMap in="SourceGraphic" in2="shape" scale="2" result="wobbled"/>
@@ -20,107 +19,28 @@
       <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -4.2" result="mask"/>
       <feComposite in="wobbled" in2="mask" operator="in"/>
     </filter>
-  </svg>   
-
-  <div class="menu">
-    <div class="menu-header">
-      <div class="menu-logo">AVENGERS DOOMSDAY</div>
-      <button class="close-button">
-        close
-      </button>
-    </div>
-    <div class="menu menu-body">
-      <button class="menu-button menu-primer-btn">PRIMER</button>
-      <ul class="list list-1">
-        <li><a href="index.html#intro" class="menu-link">Intro</a></li>
-        <li><a href="index.html#what-to-know" class="menu-link">Doomsday Cause</a></li>
-        <li><a href="index.html#loki" class="menu-link">Loki</a></li>
-        <li><a href="index.html#steve" class="menu-link">Steve's decision</a></li>
-        <li><a href="index.html#x-men" class="menu-link">X-Mens Gamble</a></li>
-        <li><a href="index.html#spiderman" class="menu-link">Spiderman's Spell</a></li>
-        <li><a href="index.html#wanda" class="menu-link">Wanda's Obssession</a></li>
-       
-      </ul>
-      <button class="menu-button menu-memoriam-btn">MEMORIAM</button>
-      <ul class="list list-2">
-        <li><a href="memoriam.html#loving-memory" class="menu-link">In Loving Memory</a></li>
-        <li><a href="memoriam.html#legend" class="menu-link">The Legend</a></li>
-        <li><a href="memoriam.html#profesor-x-id" class="menu-link">Professor X</a></li>
-        <li><a href="memoriam.html#legacy" class="menu-link">MCU Legacy</a></li>
-      </ul>
-      
-      <a href="theatres.html">
-        <button class="menu-button menu-theaters-btn">THEATERS</button>
-      </a>
-      
-      <a href="play.html"><button class="menu-button menu-play-btn">PLAY</button></a>
-
-      <button class="menu-button menu-creator-btn">CREATOR</button>
-      <ul class="list list-4">
-        <li><a href="creator.html#about" class="menu-link"></a>About creator</li>
-        <li><a href="creator.html#resume" class="menu-link"></a>Resume</li>
-        <li><a href="creator.html#contacts" class="menu-link"></a>Contacts</li>
-      </ul>
-
-      <a href="teams.html"><button class="menu-button menu-play-btn">Teams</button></a>
-
-    </div>
-    <div class="menu-footer">
-    </div>
-  </div>
+  </svg>
+  <noscript>
+    <nav class="noscript-nav" aria-label="Site menu">
+      <a href="index.html">Primer</a>
+      <a href="memoriam.html">Memoriam</a>
+      <a href="theatres.html">Theaters</a>
+      <a href="play.html">Play</a>
+      <a href="teams.html">Teams</a>
+      <a href="creator.html">Creator</a>
+    </nav>
+  </noscript>
   
-  <div class="header">
-    <button class="contents-btn">CONTENTS</button>
-  </div>
+  <main id="main">
 
-  <!-- <div class="dropdown">
-    <div class="panel" data-panel="first">
-      <ul>
-        <li><a href="index.html#steve">Steve's decision</a></li>
-        <li><a href="index.html#x-men">X-Mens Gamble</a></li>
-        <li><a href="index.html#spiderman">Spiderman's Spell</a></li>
-        <li><a href="index.html#wanda">Wanda's Obssession</a></li>
-        <li><a href="index.html#fantastic-4">Fantastic four: Familiar ground</a></li>
-      </ul>
-    </div>
-
-    <div class="panel" data-panel="second">
-      <ul>
-        <li><a href="memoriam.html#loving-memory">In Loving Memory</a></li>
-        <li><a href="memoriam.html#legend">The Legend</a></li>
-        <li><a href="memoriam.html#profesor-x-id">Professor X</a></li>
-        <li><a href="memoriam.html#legacy">MCU Legacy</a></li>
-      </ul>
-    </div>
-
-    <div class="panel" data-panel="third">
-      <ul>
-
-        <li><a href="https://centurycinemax.co.ke/movies/garden-city" target="_blank">Cinemax Garden City</a></li>
-        <li> <a href="https://centurycinemax.co.ke/movies/two-rivers" target="_blank">Cinemax Two Rivers</a></li>
-        <li><a href="https://centurycinemax.co.ke/movies/sarit" target="_blank">Cinemax Sarit</a></li>
-        <li><a href="https://centurycinemax.co.ke/movies/junction" target="_blank">Cinemax Junction</a></li>
-        <li><a href="https://westgate.co.ke/movies" target="_blank">Westgate Cinema</a></li>
-
-      </ul>
-    </div>
-
-    <div class="panel" data-panel="fourth">
-      <ul>
-        <li><a href="creator.html#about">About</a></li>
-        <li><a href="creator.html#skills">Skills</a></li>
-        <li><a href="creator.html#contacts">Contacts</a></li>
-      </ul>
-    </div>
-
-  </div> -->
+  
 
   <div class="flip-wrap">
     <div class="flip-page">
       <div class="hero">
 
         <div class="doomsday-svg" id="intro">
-            <svg viewBox="0 0 532 206" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:c2pa="http://c2pa.org/manifest"><use xlink:href="#stroke0_16_22" fill="#D9D9D9"/>
+            <svg role="img" aria-label="Avengers: Doomsday" viewBox="0 0 532 206" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:c2pa="http://c2pa.org/manifest"><use xlink:href="#stroke0_16_22" fill="#D9D9D9"/>
             <mask id="stroke1_16_22" fill="white">
             <use xlink:href="#stroke0_16_22"/>
             </mask>
@@ -133,91 +53,31 @@
             </defs>
             </svg>
         </div>
-      <!-- <div class="halftone-box" style="
-        --dot:#11312C;
-        --panel:rgb(255, 0, 0);
-        --shine:#ffffff00;
-        --border:#11312C;
-        --text:#11312C;
-        --border-width:4px;
-        --shadow:8px;
-        --slant:-15deg;
-        --padding:1.5rem 10rem;
-        --dot-size:1.6;
-        --dot-gap:8;
-        --eye:0.25;
-        ">
-        
-        
-      </div> -->
+      
 
-      <div style="
-      font-family: 'anime',sans-serif;
-      font-weight:bold;
-      font-size:2rem;
-      margin-bottom:2rem
-
-      ">FAN MADE SITE</div>
+      <p class="tagline">FAN MADE SITE</p>
     
       <picture>
-        <source media="(max-width: 768px)" srcset="./images/potrait-doom-hero.jpg">
-        <img src="./images/doom-hero-img.webp" class="panel-img" >
+        <source media="(max-width: 768px)" srcset="./images/portrait-doom-hero.jpg">
+        <img src="./images/doom-hero-img.webp" class="panel-img" alt="Doctor Doom, masked and cloaked, in the Avengers: Doomsday key art">
       </picture>
       
       </div>
       
       <div class="intro-page">
-      <div style="
-        position: relative;
-        
-        ">
-        <div class="bubble intro-ms-minutes-text" data-tail="left" style="
-        --bg:#ffffff;
-        --dot:#11312C;
-        --halftone:#11312C;
-        --border:#11312C;
-        --text:#11312C;
-        --border-width:3px;
-        --radius:16px;
-        --tail:24px;
-        --grain:10px;
-        --dot-size:0.2px;
-        --halftone-gap:7px;
-        --halftone-size:1.3px;
-        --halftone-offset:14px;
-        --pad-x:1.4em;
-        --pad-y:1em;
-        --margin:1rem;
-        --width:25rem;
-        --height:10rem;
-        position:absolute;
-        right:2rem
-        
-
-      ">
+      <div class="rel">
+        <div class="bubble intro-ms-minutes-text bubble--note bubble--intro" data-tail="left">
         <p>"Hey, traveler! I’m Miss Minutes—your guide through this site,entailing Marvel’s Avengers: Doomsday. Let’s take a look around, shall we?"</p>
         </div>
 
-        <div class="ms-mins-greeting-img ms-mins-img" style="
-        position:absolute;
-        top:10rem;
-        width:15rem;
-        transform: scaleX(-1);
-        ">
-          <img src="./images/miss-minutes-greeting.png">
+        <div class="ms-mins-greeting-img ms-mins-img">
+          <img class="ms-mins" src="./images/miss-minutes-greeting.png" alt="Miss Minutes, the orange clock mascot, waving hello">
         </div>
     </div>
 
-      <div style="
-      position:relative;
-      
-      ">
+      <div class="rel">
         <div class="countdown
-        " style="
-        position:absolute;
-        top:5rem;
-        left:50%;
-        transform: translate(-50%, -50%);">
+        ">
           
           <div class="time-grid">
             <div class="day"></div>
@@ -247,35 +107,12 @@
 
         </div>
 
-        <div class="grain-box" style="
-          --bg:#f3e9cf;
-          --dot:#11312C;
-          --border:#11312C;
-          --text:#11312C;
-          --border-width:3px;
-          --radius:10px;
-          --grain:10px;
-          --dot-size:0.4px;
-          --padding:1em 1.4em;
-          --width:20ch;
-          --height:auto;
-          position:absolute;
-          right:5rem;
-          top:13rem
-        ">
-        <svg class="stroke">
-          <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-        </svg>
+        <div class="comic-box comic-box--ink comic-box--text-ink comic-box--border-ink comic-box--w-20ch comic-box--grain-10 comic-box--flush comic-box--floating">
         <p>Not much time left, huh? Let's get started...</p>
         </div>
 
-        <div style="
-        position:absolute;
-        top:19rem;
-        left:3rem;
-        width:15rem
-        ";>
-          <img src="./images/miss-minutes-cheking-time.png" class="ms-mins-img">
+        <div class="spot-left">
+          <img src="./images/miss-minutes-checking-time.png" class="ms-mins ms-mins-img" alt="Miss Minutes checking the time" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -286,27 +123,11 @@
   </div>
   
 
-
   
 
   <div class="primer-header" id="what-to-know">
-    <!-- <div class="halftone-box" style="
-        --dot:#11312C;
-        --panel:red;
-        --shine:#6c6262;
-        --border:#11312C;
-        --text:#11312C;
-        --border-width:4px;
-        --shadow:8px;
-        --slant:-15deg;
-        --padding:1.5rem 3rem;
-        --dot-size:1.6;
-        --dot-gap:8;
-        --eye:0.25;
-        ">
-          
-    </div> -->
-    <div class="doom-primer">DOOMSDAY PRIMER</div>    
+    
+    <h1 class="doom-primer">DOOMSDAY PRIMER</h1>    
     <div>What to know before Doomsday</div>
   </div>   
 
@@ -316,44 +137,27 @@
         <picture>
           <source media="(max-width: 768px)" srcset="https://img.youtube.com/vi/iFl4YeX6jmc/oardefault.jpg">
 
-          <img  class="desk-thumbnail panel-img"  src="./images/doomsday-trailer-thumbnail-desk.jpg" alt="Watch the video">
+          <img  class="desk-thumbnail panel-img"  src="./images/doomsday-trailer-thumbnail-desk.jpg" alt="Watch the video" loading="lazy" decoding="async">
         </picture>
         <div class="play-button">▶</div>
       </div>
 
       <div class="trailer-content">
         <div>
-          <div class="grain-box" style="
-        --bg:#f3e9cf;
-        --dot:#11312C;
-        --border:white;
-        --text:white;
-        --border-width:3px;
-        --radius:10px;
-        --grain:1px;
-        --dot-size:0.4px;
-        --padding:1em 1.4em;
-        --width:20ch;
-        --height:auto;
-      
-      ">
-      <svg class="stroke">
-        <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-      </svg>
+          <div class="comic-box comic-box--ink comic-box--text-light comic-box--w-20ch comic-box--flush">
         <p class="description">
         Beloved heroes from three distinct universes—including the <span class="hl" data-team-hl="1">Avengers</span> and <span class="hl" data-team-hl="2">Wakandans</span> from Earth-616, the <span class="hl" data-team-hl="3">Fantastic Four</span> from Earth-828, and the <span class="hl" data-team-hl="4">X-Men</span> from Earth-10005—are thrown onto a deadly collision course as multiversal incursions threaten total destruction. They must unite to confront a catastrophic new threat: <span>Victor von Doom</span> .A brilliant master of technology and sorcery.
         </p>
           </div>
         </div>
         <div class="team-img-container">
-          <div class="team-img-grid panel-img " data-team-img="1"><img src="./images/team-avengers.jpg" alt="Avengers"></div>
+          <div class="team-img-grid panel-img " data-team-img="1"><img src="./images/team-avengers.jpg" alt="Avengers" loading="lazy" decoding="async"></div>
 
-          <div class="team-img-grid panel-img" data-team-img="2"><img src="./images/wakandans.jpg" alt="Wakandans"></div>
+          <div class="team-img-grid panel-img" data-team-img="2"><img src="./images/wakandans.jpg" alt="Wakandans" loading="lazy" decoding="async"></div>
 
-          <div class="team-img-grid panel-img" data-team-img="3"><img src="./images/fantastic-4-hero.jpg" alt="Fantastic Four"></div>
+          <div class="team-img-grid panel-img" data-team-img="3"><img src="./images/fantastic-4-hero.jpg" alt="Fantastic Four" loading="lazy" decoding="async"></div>
 
-
-          <div class="team-img-grid panel-img" data-team-img="4"><img src="./images/team-x-men.webp" alt="X-Men"></div>
+          <div class="team-img-grid panel-img" data-team-img="4"><img src="./images/team-x-men.webp" alt="X-Men" loading="lazy" decoding="async"></div>
         </div>
         
       </div>
@@ -364,50 +168,17 @@
   <div class="flip-wrap">
     <div class="flip-page">
       <div class="doom-reason-el">
-        <div class="doomsday-reason">WHY IS DOOMSDAY HAPPENING ?</div>
-        <div style=" 
-        position:relative;
-        
-        ">
-          <div class="bubble" data-tail="left" style="
-        --bg:#ffffff;
-        --dot:#11312C;
-        --halftone:#11312C;
-        --border:#11312C;
-        --text:#11312C;
-        --border-width:3px;
-        --radius:16px;
-        --tail:24px;
-        --grain:10px;
-        --dot-size:0.2px;
-        --halftone-gap:7px;
-        --halftone-size:1.3px;
-        --halftone-offset:14px;
-        --pad-x:1rem;
-        --pad-y:0.6rem;
-        --margin:1em 1em 2em 2em;
-        --width:25rem;
-        --height:12rem;
-        position:absolute;
-        left:50%;
-        top:5rem
-        
-        ">
+        <h2 class="doomsday-reason">WHY IS DOOMSDAY HAPPENING ?</h2>
+        <div class="rel">
+          <div class="bubble bubble--note bubble--reason" data-tail="left">
         <p class="text">
           To understand the source of conflict.We must look at individual and team actions that  had unforeseen consequences and set the stage for Doomsday.
         </p>
           </div>
 
-          <div style="
-          position:absolute;
-          width:15rem;
-          top:19rem;
-          left:38%
-
-          ">
-            <img src="images/miss-minutes-arms-spread.png">
+          <div class="spot-mid">
+            <img class="ms-mins" src="images/miss-minutes-arms-spread.png" alt="Miss Minutes with her arms spread wide" loading="lazy" decoding="async">
           </div>
-
 
         </div>
         
@@ -415,27 +186,9 @@
       </div>
       
       <div class="loki" id="loki">
-            <div class="sub-heading" style="color:#13631A">LOKI</div>
+            <h3 class="sub-heading color-loki">LOKI</h3>
     
-            <div class="grain-box" style="
-            --bg:#f3e9cf;
-            --dot:#219F21;
-            --border:#11312C;
-            --text:#11312C;
-            --border-width:3px;
-            --radius:10px;
-            --grain:2px;
-            --dot-size:0.4px;
-            --padding:0.5rem 1rem;
-            --width:30ch;
-            --height:auto;
-            margin-bottom:2rem;
-          
-            
-          ">
-          <svg class="stroke">
-            <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-          </svg>
+            <div class="comic-box comic-box--green comic-box--text-ink comic-box--border-ink comic-box--w-30ch comic-box--grain-2 comic-box--compact">
           <p class="text">
               In Avengers Endgame .The avengers  travelled back in 2012 , the battle of NewYork ,to get the tessaract.Loki  found an opportunity to escape and stole  the Tessaract in the process
           </p>
@@ -443,54 +196,29 @@
             
     
             <div class="loki-tessaract-image-container">
-              <img src="./images/loki-grabs-tessaract.webp" class="ratio-img" >
+              <img src="./images/loki-grabs-tesseract.webp" class="ratio-img" alt="Loki grabbing the Tesseract" loading="lazy" decoding="async">
             </div>
           
-            <div class="loki-text text" style="color:#13631A">
+            <div class="loki-text text color-loki">
               However we (the TVA) captured him for voilating the rules of time travel.
             </div>     
           
             <div class="tva-n-loki-image-container">
-              <img src="./images/loki-gets-captured.webp" class="ratio-img loki-gets-captured">
+              <img src="./images/loki-gets-captured.webp" class="ratio-img loki-gets-captured" alt="Loki being captured" loading="lazy" decoding="async">
             </div>   
             
             <div class>
-              <div style="
-                display: flex;
-                width:100%;
-                gap:2rem;
-                margin-bottom:2rem
-                ">
-                <img src="./images/miss-minutes-pointing.png" style="
-                  width:20rem;
-                  transform: scaleX(-1);
-                ">
+              <div class="flex w-full gap-4 mb-4">
+                <img src="./images/miss-minutes-pointing.png" class="ms-mins img-20 flip-x" alt="Miss Minutes pointing" loading="lazy" decoding="async">
                 <div>
-                  <div class="grain-box" style="
-                    --bg:#f3e9cf;
-                    --dot:#11312C;
-                    --border:#11312C;
-                    --text:white;
-                    --border-width:3px;
-                    --radius:10px;
-                    --grain:1px;
-                    --dot-size:0.4px;
-                    --padding:1em 1.4em;
-                    --width:auto;
-                    --height:auto;
-                    margin-bottom:2rem
-                
-                  ">
-                  <svg class="stroke">
-                    <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-                  </svg>
-                  <p class="text" style="width:40ch">
+                  <div class="comic-box comic-box--ink comic-box--text-light comic-box--border-ink">
+                  <p class="text ch-40">
                   When one causes  irregularities  through time travel and multiversal manipulation thereby  changing the course of what was to happen ,this may create a timeline branch (a completely new reality that was never meant to exist).
                   </p>
                 </div>
                   
     
-                  <p class="text" style="width:40ch">
+                  <p class="text ch-40">
                     Its our resposibility  at  the Time Variance Authority to regulate and sustain this balance across the multiverse.
                   </p>
                 </div>
@@ -502,40 +230,15 @@
             
             
             <div class="sacred-timeline-image-container">
-              <img src="./images/sacred-timeline.webp" class="ratio-img">
+              <img src="./images/sacred-timeline.webp" class="ratio-img" alt="The Sacred Timeline, a glowing branching line of timelines" loading="lazy" decoding="async">
             </div>
-            <div class="caption sacred-timeline" style="margin-bottom:5rem;
-            color:#13631A" >The Sacred Timeline</div>
+            <div class="caption sacred-timeline mb-7 color-loki" >The Sacred Timeline</div>
     
-          <div style=" 
-            display: flex;
-            gap:2rem;
-            align-items: center;
-            margin-bottom:2rem
-            ">
+          <div class="flex gap-4 items-center mb-4">
               
-              <div style="display: flex;
-              flex-direction: column;
-              gap:1rem"> 
-                <div class="grain-box" style="
-                  --bg:#f3e9cf;
-                  --dot:#11312C;
-                  --border:#11312C;
-                  --text:white;
-                  --border-width:3px;
-                  --radius:10px;
-                  --grain:1px;
-                  --dot-size:0.4px;
-                  --padding:em 1.4em;
-                  --width:auto;
-                  --height:auto;
-                  margin-bottom: 2rem;
-
-                ">
-                  <svg class="stroke">
-                    <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-                  </svg>
-                  <p class="text" style="width:40ch">
+              <div class="flex col gap-2"> 
+                <div class="comic-box comic-box--ink comic-box--text-light comic-box--border-ink">
+                  <p class="text ch-40">
                   The Sacred Timeline is the one proper flow of time, carefully woven together so every event plays out   just the way it's supposed to.
                   </p>
                         
@@ -543,31 +246,15 @@
                   
                 </div>
     
-                <div class="grain-box" style="
-                      --bg:#f3e9cf;
-                      --dot:#11312C;
-                      --border:#11312C;
-                      --text:white;
-                      --border-width:3px;
-                      --radius:10px;
-                      --grain:1px;
-                      --dot-size:0.4px;
-                      --padding:0.5em 1.4em;
-                      --width:auto;
-                      --height:auto;
-                  
-                    ">
-                    <svg class="stroke">
-                      <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-                    </svg>
-                    <p class="text" style="width:40ch">
+                <div class="comic-box comic-box--ink comic-box--text-light comic-box--border-ink comic-box--compact comic-box--flush">
+                    <p class="text ch-40">
                       As long as everyone sticks to their rightful path on that timeline, the whole multiverse stays safe, peaceful, and free from all-out war!
                     </p>
                 </div>
               </div>
     
               <div>
-                <img src="./images/miss-minutes-hands-behind.png" style="width: 10rem;">
+                <img src="./images/miss-minutes-hands-behind.png" class="ms-mins img-10" alt="Miss Minutes with her hands behind her back" loading="lazy" decoding="async">
               </div>
     
           </div>
@@ -587,35 +274,17 @@
     <div class="flip-page">
       <div class="steve">
         
-          <div class="sub-heading" id="steve" style="color:#EC2004">STEVES DECISION</div>
+          <h3 class="sub-heading color-steve" id="steve">STEVE'S DECISION</h3>
           
           <div class="steve-hero">
-            <div class="steve-header-img-container"><img src="./images/cap-peeping-peggy.jpg" class="ratio-img"></div>
+            <div class="steve-header-img-container"><img src="./images/cap-peeping-peggy.jpg" class="ratio-img" alt="Steve Rogers watching Peggy Carter from a distance" loading="lazy" decoding="async"></div>
 
             <div class="text">
             After returning the Infinity Stones, Steve Rogers (Captain America) made a fateful decision: he stayed in the past to live out a full life with Peggy Carter. But altering history and leaving behind a secret legacy carries consequences.
             </div>
 
           </div>
-          <div class="grain-box" style="
-        --bg:#f3e9cf;
-        --dot:#EC2004;
-        --border:white;
-        --text:black;
-        --border-width:3px;
-        --radius:10px;
-        --grain:1px;
-        --dot-size:0.4px;
-        --padding:1em 1.4em;
-        --width:30ch;
-        --height:auto;
-        margin-bottom:2rem
-  
-        
-      ">
-      <svg class="stroke">
-        <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-      </svg>
+          <div class="comic-box comic-box--orange comic-box--w-30ch">
         <p class="description">
           In rewriting his own ending, Captain America may have unknowingly fractured the timeline—and set the stage for Doomsday.
         </p>
@@ -628,23 +297,23 @@
 
           <div class="gallery-item  steve-gallery-grid-1">
             <div class="cap-image-1 panel-img">
-              <img src="./images/cap-return-stones.webp">
+              <img src="./images/cap-return-stones.webp" alt="Steve Rogers returning the Infinity Stones" loading="lazy" decoding="async">
             </div>
-            <div class="caption" style="color:#EC2004" >Captain America returning Infinity stones</div>
+            <div class="caption color-steve" >Captain America returning Infinity stones</div>
           </div>
           
           <div class="gallery-item steve-gallery-grid-2">
             <div class="cap-image-2 panel-img">
-              <img src="./images/cap-embracing-peggy.jpg">
+              <img src="./images/cap-embracing-peggy.jpg" alt="Steve Rogers embracing Peggy Carter" loading="lazy" decoding="async">
             </div>
-            <div class="caption" style="color:#EC2004">Steve and Peggy dancing</div>
+            <div class="caption color-steve">Steve and Peggy dancing</div>
           </div> 
           
           <div class="gallery-item steve-gallery-grid-2">
             <div class="cap-image-3 panel-img">
-              <img src="./images/cap-n-child.jpg">
+              <img src="./images/cap-n-child.jpg" alt="Steve Rogers with a child" loading="lazy" decoding="async">
             </div>
-            <div class="caption" style="color:#EC2004">Steve holding his child</div>
+            <div class="caption color-steve">Steve holding his child</div>
           </div>
         
         </div>
@@ -657,37 +326,19 @@
     <div class="flip-page">
       <div class="x-men">
 
-        <div class="sub-heading" id="x-men" style="color:#02287B">X-MEN'S GAMBLE</div>
+        <h3 class="sub-heading color-xmen" id="x-men">X-MEN'S GAMBLE</h3>
 
         <div class="x-men-hero">
           <div class="x-men-header-img-container">
             <img src="./images/wolverine-sent-to-past.jpg"
-            class="panel-img">
+            class="panel-img" alt="Wolverine being sent into the past" loading="lazy" decoding="async">
           </div>
           
           <div class="text ">
             In a nightmare future, advanced Sentinels have evolved to wipe out nearly all mutants—and anyone carrying the mutant gene. Cornered and facing extinction, the surviving X-Men send Wolverine’s consciousness back to 1973 to alter the past.
           </div>
 
-          <div class="grain-box" style="
-        --bg:#f3e9cf;
-        --dot:#dd9e0c;
-        --border:white;
-        --text:black;
-        --border-width:3px;
-        --radius:10px;
-        --grain:1px;
-        --dot-size:0.4px;
-        --padding:1em 1.4em;
-        --width:30ch;
-        --height:auto;
-        margin-bottom:2rem
-  
-        
-      ">
-      <svg class="stroke">
-        <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-      </svg>
+          <div class="comic-box comic-box--amber comic-box--w-30ch">
         <p class="description">
           Breaking their intended destiny came with a price: a permanent rift in the timeline that was never meant to exist.
         </p>
@@ -697,17 +348,17 @@
         <div class="x-men-gallery">
           <div class="xmg-stage">
             <div class="xmg-item xmg-left" style="--step:0">
-              <img src="./images/sentinel.webp" alt="" class="panel-img">
+              <img src="./images/sentinel.webp" class="panel-img" alt="A towering Sentinel robot" loading="lazy" decoding="async">
               <div class="xmg-caption">Sentinel.Mutant destroying robot.</div>
 
             </div>
             <div class="xmg-item xmg-right" style="--step:1">
-              <img src="./images/collosal-vs-sentinel.webp" alt="" class="panel-img">
+              <img src="./images/colossal-vs-sentinel.webp" class="panel-img" alt="Colossus fighting a Sentinel" loading="lazy" decoding="async">
               <div class="xmg-caption">Colossus  vs a Sentinel</div>
 
             </div>
             <div class="xmg-item xmg-left" style="--step:2">
-              <img src="./images/pyro-vs-sentinel.webp" alt="" class="panel-img">
+              <img src="./images/pyro-vs-sentinel.webp" class="panel-img" alt="Pyro fighting a Sentinel with fire" loading="lazy" decoding="async">
               <div class="xmg-caption">Pyro vs a Sentinel</div>
 
             </div>
@@ -720,52 +371,34 @@
   <div class="flip-wrap">
     <div class="flip-page">
       <div class="spider-man">
-        <div class="sub-heading" id="spiderman" style="color: #D40317;">
+        <h3 class="sub-heading color-spider" id="spiderman">
 
           SpiderMan's Spell
-        </div>
-        <div class="text" style="width:40ch">
+        </h3>
+        <div class="text ch-40">
             After Mysterio exposed Peter Parker's identity as Spider-Man to the world, Peter sought Doctor Strange's help in casting a spell that would make everyone forget his secret identity. However, his repeated interference with the spell caused it to destabilize, tearing open the barriers between universes.
         </div>
         
         <div class="spiderman-img-grid">
 
           <div class="spiderman-img-container">
-            <img src="./images/spell-gone-bad.jpg" class="ratio-img">
+            <img src="./images/spell-gone-bad.jpg" class="ratio-img" alt="Doctor Strange’s spell going wrong, with the sky cracking open" loading="lazy" decoding="async">
           </div>
 
-          <div class="grain-box" style="
-        --bg:#f3e9cf;
-        --dot:#D40317;
-        --border:white;
-        --text:black;
-        --border-width:3px;
-        --radius:10px;
-        --grain:1px;
-        --dot-size:0.4px;
-        --padding:1em 1.4em;
-        --width:30ch;
-        --height:auto;
-        margin-bottom:2rem
-  
-        
-      ">
-      <svg class="stroke">
-        <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-      </svg>
+          <div class="comic-box comic-box--red comic-box--w-30ch">
         <p class="description">
           This triggered a multiversal crisis, drawing individuals from alternate realities who knew that Peter Parker was Spider-Man into his universe.
         </p>
           </div>
 
           <div class="spiderman-img-container">
-            <img src="./images/spiderman-n-villains-in-elevator.jpg" class="ratio-img">
+            <img src="./images/spiderman-n-villains-in-elevator.jpg" class="ratio-img" alt="Spider-Man in an elevator with his old villains" loading="lazy" decoding="async">
           </div>
-          <div class="caption" style="color: #D40317;">Multiversal villains who know spiderman</div>
+          <div class="caption color-spider">Multiversal villains who know spiderman</div>
           <div class="spiderman-img-container">
-            <img src="./images/three-spidermen.jpg" class="ratio-img">
+            <img src="./images/three-spidermen.jpg" class="ratio-img" alt="Three Spider-Men standing together" loading="lazy" decoding="async">
           </div>
-          <div class="caption" style="color: #D40317;">Earth 616's spiderman alongside two  alternate versions of spiderman across the multiverse.</div>
+          <div class="caption color-spider">Earth 616's spiderman alongside two  alternate versions of spiderman across the multiverse.</div>
         </div>
         
       </div>
@@ -775,31 +408,13 @@
   <div class="flip-wrap">
     <div class="flip-page">
       <div class="wanda" id="wanda">
-        <div class="sub-heading" style="color:#7e0412">
-          Wanda's Obssession
-        </div>
-        <div class="text" style="width:50ch">
+        <h3 class="sub-heading color-wanda">
+          Wanda's Obsession
+        </h3>
+        <div class="text ch-50">
           After releasing the town of Westview from the spell she had cast over it, Wanda  retreated  to explore the  extent of her powers through the Darkhold.The Darkhold gradually corrupted her, intensifying her obsession when she discovered that her sons existed in other realities but not her own. What follows is Wanda's relentless pursuit of Chavez, whose multiversal travel ability offers her a way to reunite with her kids.
         </div>
-        <div class="grain-box" style="
-        --bg:#f3e9cf;
-        --dot:#7e0412;
-        --border:white;
-        --text:white;
-        --border-width:3px;
-        --radius:10px;
-        --grain:1px;
-        --dot-size:0.4px;
-        --padding:1em 1.4em;
-        --width:30ch;
-        --height:auto;
-        margin-bottom:2rem
-  
-        
-      ">
-      <svg class="stroke">
-        <rect width="100%" height="100%" fill="none" stroke-linecap="round"/>
-      </svg>
+        <div class="comic-box comic-box--maroon comic-box--text-light comic-box--w-30ch">
         <p class="description">
           In this persuit,Wanda broke rules of multidimensional travel by engaging with individuals and even killing some.
         </div>
@@ -808,21 +423,21 @@
           <div class="wanda-img-container">
             <picture>
               <source media="(max-width: 768px)" srcset="./images/wanda-on-throne-phone.jpg" class="panel-img">
-              <img src="./images/wanda-on-throne-desk.jpg" class="panel-img" >
+              <img src="./images/wanda-on-throne-desk.jpg" class="panel-img" alt="Wanda Maximoff seated on a throne" loading="lazy" decoding="async">
             </picture>
           </div>
-          <div class="caption" style="color:#7e0412">Wanda using the Darkhold</div>
+          <div class="caption color-wanda">Wanda using the Darkhold</div>
 
           <div class="wanda-img-container">
-            <img src="./images/wanda-using-multiverse-power.jpg" class="ratio-img">
+            <img src="./images/wanda-using-multiverse-power.jpg" class="ratio-img" alt="Wanda using her multiverse-spanning power" loading="lazy" decoding="async">
           </div>
 
-          <div class="caption" style="color:#7e0412">Wanda persuing America Chavez to get her multidimensional powers</div>
+          <div class="caption color-wanda">Wanda persuing America Chavez to get her multidimensional powers</div>
 
           <div class="wanda-img-container">
-            <img src="./images/wanda-vs-the-illuminati.jpg" class="ratio-img">
+            <img src="./images/wanda-vs-the-illuminati.jpg" class="ratio-img" alt="Wanda facing the Illuminati" loading="lazy" decoding="async">
           </div>
-          <div class="caption" style="color:#7e0412">Wanda going against the Illuminati</div>
+          <div class="caption color-wanda">Wanda going against the Illuminati</div>
         </div>
         
       </div>
@@ -830,44 +445,11 @@
     </div>
   </div>
       
-  <!-- <div class="flip-wrap">
-    <div class="flip-page">
-      <div class="fantastic-4">
-        <div  class="sub-heading" id="fantastic-4" style="color:#158FD4">FANTASTIC FOUR: FAMILIAR GROUND</div>
-        <div class="fantastic-4-hero">
-          <div class="fantastic-4-header-img-container">
-            <img src="./images/fantastic-4-hero.jpg" class="ratio-img">
-          </div>
-          <div class="text">
-            While other heroes triggered multiverse chaos through time travel, the Fantastic Four's relationship with Doom is grounded in their past. Reed Richards and Doom share an ancient rivalry, and their histories have always been intertwined. Yet, why they stand opposed on the road to Doomsday remains an open question. With subtle teases like young Franklin Richards interacting directly with Doom, it is clear: the Fantastic Four aren't dealing with a complete stranger, but an obscure, familiar presence whose true motives are still in the dark.
-          </div>
-        </div>
-        <div class="fantastic-4-gallery">
-          <div class="latveria-container">
-            <div class="latveria-image-container">
-              <img src="./images/latveria-empty-seat.webp" class="ratio-img">
-            </div>
-            <div class="text">
-              Latveria's seat is empty at the peace meeting held by Sue Storm. It's a clear indication that Latveria's ruler, Victor von Doom, is not in agreement with the terms (he wants war).
-            </div>
-          </div>
-          <div class="frank-n-doom-container">
-            <div class="frank-n-doom-img-container">
-              <img src="./images/frank-n-doom.jpg" class="ratio-img">
-            </div>
-            <div class="text">
-              In fantastic 4 post credit scene.A masked figure   possibly Dr Doom interacts with Sue and Reed's son Franklin Richards .
-            </div>
-          </div>
-
-        </div>
-      </div>  
-    </div>
-  </div> -->
+  
       
-</body>
+  </main>
 
-<script src="./scripts/page-flip.js"></script>
+  <script src="./scripts/page-flip.js"></script>
 <script src="./scripts/steve-gallery.js"></script>
 <script src="./scripts/x-men-gallery.js"></script>
 <script type="module" src="./scripts/menu.js"></script>
@@ -875,5 +457,5 @@
 
 <script  type="module"  src="scripts/doom.js"></script>
 <script src="./scripts/halftone.js"></script>
-
+</body>
 </html>

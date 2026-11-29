@@ -26,11 +26,8 @@ function layout(f) {
   wrap.style.height = f.ph + vh + HOLD + "px";
   page.style.top = vh - f.ph + "px";
   page.style.transformOrigin = `left ${f.ph - vh / 2}px`;
-  next.style.marginTop = -vh + "px";
+  if (next) next.style.marginTop = -vh + "px";
 
-  // paper face that lines up with the body's paper
-  page.style.setProperty("--paper-w", document.body.clientWidth + "px");
-  page.style.setProperty("--paper-y", -wrap.offsetTop + "px");
 
   update(f);
 }

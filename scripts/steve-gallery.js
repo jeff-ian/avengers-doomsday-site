@@ -1,4 +1,5 @@
 (() => {
+  const TABLET_MAX = 1115; // same tablet breakpoint as the CSS
   const section = document.querySelector('.scroll-section');
 
   function getProgress() {
@@ -18,7 +19,7 @@
   let stepVh = 100;              
 
   function updateStepVh() {         
-    stepVh = window.innerWidth <= 1115 ? 50 : 100;
+    stepVh = window.innerWidth <= TABLET_MAX ? 50 : 100;
   }
   updateStepVh();  
 
@@ -66,7 +67,7 @@
   window.addEventListener('scroll', () => {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(snap, 120);
-  });
+  }, { passive: true });
 
   function snap() {
     if (section.closest('.is-flipping')) return;
@@ -88,7 +89,13 @@
 
   window.addEventListener('load', update);
 
-  window.addEventListener('scroll', update);
+  // Run the (layout-reading) update at most once per frame while scrolling.
+  let updateQueued = false;
+  window.addEventListener('scroll', () => {
+    if (updateQueued) return;
+    updateQueued = true;
+    requestAnimationFrame(() => { update(); updateQueued = false; });
+  }, { passive: true });
   update();
 
   window.addEventListener('resize', () => {

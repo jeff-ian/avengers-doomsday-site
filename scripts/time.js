@@ -9,7 +9,8 @@
   function time () {
     const now = new Date ();
 
-    const distance = targetDate - now;
+    // Never go below zero once the release date has passed.
+    const distance = Math.max(0, targetDate - now);
 
     // 1. Get total days, and leave the leftover milliseconds in the background
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));

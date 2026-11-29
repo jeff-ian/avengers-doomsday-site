@@ -1,5 +1,5 @@
  button:focus{
-  color: #cf0000;
+  color: var(--red);
 }
 
 /* .x-img {
@@ -17,9 +17,9 @@ img {
   display: flex;
   flex-direction:column;
   align-items:center;
-  margin-top:1rem;
-  margin-bottom:6rem;
-  gap:1rem
+  margin-top:var(--space-2);
+  margin-bottom:var(--space-8);
+  gap:var(--space-2)
 }
 
 .professor-x-img {
@@ -37,7 +37,7 @@ img {
 
 .legend,.professor-x,
 .mcu-legacy {
-  margin-bottom:4rem;
+  margin-bottom:var(--space-6);
   display: flex;
   flex-direction:column;
   align-items: center;
@@ -46,17 +46,26 @@ img {
 .legend-text,
 .professor-x-text ,
 .legacy-text{
-  margin-bottom:1.8rem
+  margin-bottom:var(--space-4)
 }
 
 .img-grid {
-  margin-bottom:2rem;
+  margin-bottom:var(--space-4);
 }
 
 .rip-text {
   color:black;
   font-weight:bold;
   font-size:2rem;
-  margin-bottom:1.6rem
+  margin-bottom:var(--space-3)
 }
 
+
+
+/* The page title: smaller, and centred on every screen size */
+.memoriam-heading h1 {
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+  text-align: center;
+  width: 100%;
+  margin-inline: auto;
+}
