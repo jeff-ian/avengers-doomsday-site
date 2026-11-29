@@ -1,0 +1,73 @@
+img {
+  max-width: 100%;
+  height: auto;
+  display:block
+}
+
+.cinema-n-watchparty {
+  padding:3.5rem 2rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width:100%;
+}
+
+.cinema-n-watchparty > .text {
+  max-width: 55ch;
+  text-align: center;
+}
+
+.cinemas {
+  margin-bottom:4rem
+}
+
+.cinemas * a {
+  color:black;
+  font-weight:500;
+  font-size:1rem;
+  transition: color 0.15s ease-in;
+
+}
+
+.cinemas * a:hover{
+  color:#ED1D24
+}
+
+.cinemas * li {
+  color:black
+}
+
+.header-right > :nth-child(3) {
+  color: #cf0000;
+}
+
+.watchparty-img-container {
+
+  width:100%;
+  height:auto;
+  margin-bottom:2rem
+
+}
+
+.theatres-img {
+  width:100%;
+  align-self:stretch;
+  border-radius:1rem
+}
+
+.bold-text {
+  font-weight:600;
+  font-size:1rem;
+  margin-bottom:2rem
+}
+
+.watch-party {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.patch-party-gird {
+  display:grid;
+  grid-template-columns: 2
+}

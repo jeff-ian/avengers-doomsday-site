@@ -1,0 +1,62 @@
+ button:focus{
+  color: #cf0000;
+}
+
+/* .x-img {
+  border-radius:1rem;
+  border:1px solid white
+} */
+
+img {
+  border-radius:0.5rem;
+  border:4px solid white
+}
+
+.memoriam-heading {
+  color:black;
+  display: flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:1rem;
+  margin-bottom:6rem;
+  gap:1rem
+}
+
+.professor-x-img {
+  filter: grayscale(100%);
+}
+
+
+
+.page-descript {
+  font-size: clamp(1rem, 0.927rem + 0.364vw, 2rem);
+  font-weight:500;
+  
+}
+
+
+.legend,.professor-x,
+.mcu-legacy {
+  margin-bottom:4rem;
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+}
+
+.legend-text,
+.professor-x-text ,
+.legacy-text{
+  margin-bottom:1.8rem
+}
+
+.img-grid {
+  margin-bottom:2rem;
+}
+
+.rip-text {
+  color:black;
+  font-weight:bold;
+  font-size:2rem;
+  margin-bottom:1.6rem
+}
+

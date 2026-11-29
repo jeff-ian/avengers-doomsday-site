@@ -1,0 +1,1145 @@
+* {
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  background-color: white;
+}
+
+body {
+  /* background-color: #f3e9cf;
+  background-image: url("../images/paper2.jpg");
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+  background-size:100%; */
+  background-color: rgb(233, 231, 231);
+  margin:0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap:1rem;
+  font-family: 'anime',sans-serif;
+  position:relative;
+  border:3px solid black
+}
+
+.flip-wrap {
+  position: relative;
+}
+
+.flip-page {
+  --page-margin: 5rem;
+  padding-bottom: var(--page-margin);
+  position: sticky;
+  z-index: 5;
+  transform-origin: left center;
+}
+
+.flip-page.is-flipping {
+  will-change: transform;
+  backface-visibility: hidden;
+  background-color: #f3e9cf;
+  background-image: url("../images/paper2.jpg");
+  background-size: var(--paper-w) auto;
+  background-position: 0 var(--paper-y);
+  background-blend-mode: multiply;
+}
+
+
+
+.flip-wrap + .flip-wrap .flip-page,
+.flip-wrap + :not(.flip-wrap) {
+  padding-top: var(--page-top-space, 4rem);
+}
+
+.text {
+  font-size: var(--text);
+  text-align:center;
+  line-height: 1.5rem;
+
+}
+
+@font-face {
+  font-family: 'comic';
+  src: url('../font/CaptainMarvel.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anime";
+  src: url("../font/animeace2_reg.woff2") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anime-italic";
+  src: url("../font/animeace2_ital.woff2") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anime-bold";
+  src: url("../font/animeace2_bld.woff2") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sub-min: 1rem;
+  --sub-max: 2rem;
+  --sub-heading: clamp(var(--sub-min), 2.5vw, var(--sub-max));
+  --text:1rem;
+  --gray:#aaaaaa;
+  --dark-green:#11312C;
+  --white:#F4F4F4;
+  --light-green:#219f21; 
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit:cover;
+  border: 3px solid black;
+  border-radius: 0.5rem;
+  min-width: 0;
+}
+
+.panel-img,.ratio-img {
+  border-radius:0.5rem;
+  border:4px solid white
+}
+
+.body > div {
+  margin:0 2rem 5rem 2rem;
+
+}
+
+.doomsday-svg {
+  width:20rem
+}
+
+.doomsday-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;          /* keeps the proportions from the viewBox */
+}
+
+
+::selection {
+  color: #ED1D24;              /* The color of the text itself when highlighted */
+
+}
+
+.hl {
+  font-weight: 600;
+  color:var(--light-green);
+
+  cursor: pointer;
+}
+
+a,.category {
+  cursor: pointer;
+  text-decoration: none;
+  color:#11312C;
+  transition: color 0.15s ease-in;
+}
+
+.category.current {
+  color:#cf0000
+}
+
+a:hover,.category:hover {
+  color:#cf0000
+}
+
+.category:active{
+  color:#cf0000
+}
+
+
+li {
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  padding-top:1rem;
+  
+}
+
+.list.visible {
+  display: block
+}
+
+.caption {
+    margin-top: 0.8rem;
+    text-align: center;
+    font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
+    font-weight: 500;
+}
+
+.menu.visible {
+  flex-direction:column;
+  display: flex;
+  padding:0 1rem;
+  position:fixed;
+  inset: 0;
+  z-index: 200;
+  color:black;
+  /* background-color: #f3e9cf;
+  background-image: url("../images/paper2.jpg");
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+  background-size:100%; */
+  background-color: rgb(233, 231, 231);
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  height:3.5rem;
+  border-left:none;
+  border-right:none;
+  border-top:none;
+  border-bottom:3px solid black;
+  align-items: center;
+  margin-bottom:10rem;
+  
+}
+
+.menu-logo {
+  font-family: 'comic',sans-serif;
+  font-size: clamp(1rem, 2.5vw, 2rem);
+}
+
+.menu-body {
+  display: flex;
+  flex-direction: column;
+  gap:1rem;
+  
+}
+
+.menu-button,
+.header-right button,
+.contents-btn {
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border:none;
+  outline:none
+}
+
+.menu-button,
+.header-right button {
+  color:black;
+  font-family: 'anime',sans-serif;
+
+}
+
+
+.contents-btn{
+  color:black;
+  font-family: 'anime',sans-serif;
+  font-weight:bold;
+  font-size:1.2rem;
+  align-self: flex-end;
+}
+
+.menu-button {
+  font-size: 1.3rem;
+}
+
+.menu ul {
+  padding-left:1rem;
+  display: none;
+  
+}
+
+.menu ul.visible {
+  display: block;
+}
+
+.menu ul li {
+  margin-bottom: 1rem;
+}
+
+.close-button {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-family: 'anime',sans-serif;
+  font-weight: bold;
+  font-size:1.2rem
+}
+
+
+
+
+.microsite.portrait {
+  display: none;
+}
+
+.microsite.desk {
+  position: absolute;
+  top: 15%;                       /* placeholder position, adjust to your design */
+  right: 2%;
+}
+
+.header{
+  position:fixed;
+  left:0;
+  top:0;
+  height:2.8rem;
+  z-index: 100;
+  color:white;
+  padding:0 3rem;
+  display: flex;
+  width: 100%;
+  /* align-items: flex-end; */
+  justify-content: flex-end;
+  margin-bottom:2rem
+ 
+}
+
+.dropdown {
+  background-color:#11312c82;
+  top:2.8rem;
+  left:0;
+  padding-top:3rem;
+  padding-left:57rem;
+  padding-bottom:1.5rem;
+  width:100%;
+  position:fixed;
+  z-index:1000;
+  opacity:0;
+  visibility: hidden;
+  transition:opacity 0.25s ease,visibility 0.25s ease;
+}
+
+
+
+.dropdown.visible {
+ 
+  opacity: 1;
+  visibility:visible;
+}
+
+.panel  {
+  display: none;
+}
+
+.panel.active  {
+  display: block;
+  gap:2.5rem;
+  display: flex;
+  list-style: none;
+}
+
+ul {
+  list-style: none;
+
+}
+
+ul li {
+  margin-bottom: 0.8rem;
+}
+
+li {
+  color:white
+}
+
+.header-right {
+  display: flex;
+  gap:1.5rem;
+  border: none;
+  font-family:'comic',sans-serif;
+
+}
+
+.header-right > a {
+  cursor: pointer;
+
+}
+
+
+
+
+
+.halftone-box {
+  margin-bottom:2rem
+}
+
+.hero {
+  width: 100%;
+  container-type: inline-size;   /* lets children use cqw (1cqw = 1% of .hero width) */
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:4rem
+
+}
+
+
+
+.intro-page {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:1rem;
+  height:35rem;
+  margin:0 1.9rem 6rem 1.9rem;
+  justify-content: center;
+  padding:0 1rem
+}
+
+.intro-page > div {
+  border:3px solid rgba(0, 0, 0, 0.983);
+  border-radius: 0.2rem;
+  
+}
+
+
+
+.countdown {
+  opacity: 75%;
+  font-family: 'Anime',sans-serif;
+  color: var(--dark-green);
+  display: flex;
+  font-size: 3rem;               /* numbers and ":" separators */
+  line-height: 1;
+  gap:2rem;
+
+}
+
+.time-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time-grid > div:last-child {    /* MONTH / DAYS / HOURS... labels */
+  font-size: 1rem
+}
+
+.page :first-child {
+  font-family: 'comic',sans-serif;
+  margin-bottom:0.5rem
+}
+
+.page :nth-child(2) {
+  max-width:35rem
+}
+
+.video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  border:3px solid white
+}
+
+.video img,
+.video iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+
+}
+
+.doom-primer {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 4rem);
+  text-wrap: balance; /* wraps evenly instead of overflowing */
+  font-family: 'comic',sans-serif;
+
+}
+
+.trailer-page {
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding:3rem 2rem 3rem 2rem ;
+  gap:2rem
+}
+
+.description {
+  font-weight:500;
+  font-size:1rem;
+  text-align:center;
+  width:auto
+
+}
+
+.trailer-content {
+  width:100%;
+  display: flex;
+  grid-template-rows: 1rem 4rem;
+  gap:1rem;
+  height:35rem;
+  align-items:center;
+  height: auto;
+  justify-content: center;
+  
+}
+
+.trailer-content > div {
+  border-radius: 0.2rem;
+  
+}
+
+.team-img-grid {
+  opacity:0;
+  
+  transition: opacity 0.35s ease-in-out;
+  grid-area: 1 / 1;
+
+}
+
+
+
+.team-img-container {
+  display: grid;
+  align-self: start;
+}
+
+.team-img-grid {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease-in-out;
+}
+
+.team-img-grid.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.desk-thumbnail {
+  border-radius: 1rem;
+  background-color: transparent
+}
+
+.primer-header {
+  text-align: center;
+  display: flex;
+  flex-direction:column;
+  align-items: center;
+  color:var(--dark-green);
+  gap:2rem;
+  justify-content: center;
+}
+
+.primer-header > :nth-child(2) {
+  font-size: clamp(1rem, 0.927rem + 0.364vw, 1.6rem);
+  font-weight:500
+}
+
+.page-descript {
+  text-align: center;
+
+}
+
+.summary {
+  border:1px solid black;
+  padding:1rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+
+
+.sub-heading {
+  font-family:'Anime',sans-serif;
+  font-size:var(--sub-heading);
+  margin-bottom:2rem;
+  scroll-margin-top: 5rem;
+  font-weight:bold
+}
+
+.summary-text {
+  
+  max-width: 60ch;
+  text-align: center;
+  padding:0 0.5rem
+}
+
+.doom-reason-el {
+  display: flex;
+  flex-direction:column;
+  min-height:40rem;
+  color:var(--dark-green);
+  position:relative;
+
+  margin-bottom:2rem
+}
+
+.doomsday-reason {
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+  font-family: 'comic',sans-serif;
+  line-height: 1;
+  text-align: center;
+  height: auto;
+  
+
+}
+
+.doom-reason-el .text {
+  font-weight:600
+}
+
+.loki .text {
+  margin-bottom:2.5rem
+}
+
+
+
+
+.steve {
+  display: flex;
+  flex-direction: column;
+  padding:0 1rem 1.5rem  1rem;
+  align-items: center;
+
+}  
+
+.steve-hero {
+  display: flex;
+  width:100%;
+  margin-bottom:2rem
+}
+
+.steve-header-img-container {
+  min-width:70%;
+  height:auto
+}
+
+.steve-hero .text {
+  align-content: end;
+}
+
+.viewport {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+ 
+  padding: 0 1rem;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.gallery-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.gallery-item .caption {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight:500
+}
+
+.steve-gallery-grid-1 { width: 100%; }
+.steve-gallery-grid-2 { width: 40%; }
+
+.scroll-section {
+  height: 500vh;
+  margin-top: -5vh;;
+ 
+}
+
+
+
+.cap-image-1 {
+  width:100%;
+  height:auto
+}
+
+.cap-image-2 {
+  width:100%;
+  height:auto;
+ 
+}
+
+.cap-image-3 {
+  width:100%;
+  height:auto;
+}
+
+section {
+  margin-bottom:2rem;
+}
+
+.x-men-hero {
+  display: flex;
+  width:100%;
+  margin-bottom:2rem;
+  flex-direction: column;
+  align-items:center;
+  gap:1rem
+}
+
+.x-men .sub-heading {
+  text-align: center ;
+}
+
+.x-men-header-img-container {
+  display: block;
+  width:95%;
+  height:auto;
+  margin:0 auto;
+  margin-bottom:1rem
+}
+
+.x-men-hero .text {
+  padding:0 2rem;
+  align-self:center
+
+}
+
+
+.x-men-gallery {
+  --n: 3; /* JS overwrites this with the real image count */
+  width: 100%;
+  position: relative;
+  margin-bottom: 3rem;
+
+}
+
+.x-men-gallery .xmg-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.x-men-gallery .xmg-item {
+  --v: 0;          /* set by JS per item, 0 to 1 */
+  --slide: 60%;    /* slide distance */
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;     /* full width, natural height */
+  z-index: calc(var(--step) + 1);
+  opacity: var(--v);
+  /* X: slide in from its side.
+     Y: each stair sits 50% of its own height below the previous one,
+        and --p (set by JS) shifts the whole staircase up so the
+        current image stays vertically centred. */
+  transform:
+    translate(
+      calc((1 - var(--v)) * var(--dir) * var(--slide)),
+      calc((var(--step) - var(--p)) * 50% - 50%)
+    );
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.x-men-gallery .xmg-left  { --dir: -1; }
+.x-men-gallery .xmg-right { --dir: 1; }
+
+.x-men-gallery .xmg-item img {
+  width: 100%;
+  height: auto;    /* no cropping, natural aspect ratio */
+  display: block;
+}
+
+.x-men-gallery .xmg-caption {
+  position: absolute;      /* out of the flow, so the item height stays = image height */
+  top: 100%;               /* right below the image */
+  left: 0;
+  right: 0;
+  margin: 0 auto;          /* centres the block under the image */
+  width: max-content;
+  max-width: min(90%, 700px);
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight:500;
+  font-size:0.9rem
+}
+
+.fantastic-4 .sub-heading {
+  text-align: center;
+}
+
+
+.fantastic-4-hero {
+    display: flex;
+    width: 100%;
+    margin-bottom: 2rem;
+    flex-direction: column;
+
+}
+
+.fantasic-4-header-img-container {
+    display: block;
+    width: 95%;
+    height: auto;
+    margin: 0 auto;
+    margin-bottom: 1rem;
+}
+
+.fantastic-4-hero .text,
+ .fantastic-4{
+  padding:0 2rem
+}
+
+.fantastic-4-gallery > div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom:2rem
+}
+
+
+.latveria-image-container {
+
+  width:100%;
+  aspect-ratio: 12/5;
+  margin-bottom: 1rem;
+}
+
+.latveria-container .text {
+  align-self: end;
+}
+
+.fantastic-4-gallery .frank-n-doom-container {
+  flex-direction: row;
+  align-items:center;
+}
+.frank-n-doom-img-container {
+  width:60%;
+  aspect-ratio: 1/1;
+
+}
+
+.timeline-header .text {
+  margin:0 auto
+}
+
+.timeline-n-multiverse ,.loki{
+  padding:0 2rem;
+  margin-bottom:2rem
+}
+
+.timeline-n-multiverse .sub-heading ,
+.loki .sub-heading
+{
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.loki {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom:4rem;
+
+}
+
+.loki-text {
+  text-align: center;
+
+}
+
+.loki-gets-captured {
+
+  margin-bottom:2rem
+}
+
+
+.loki-tessaract-image-container {
+  width:95%;
+  height:auto;
+  margin-bottom:3rem;
+
+}
+
+.tva-n-timeline-page ,
+
+.timeline-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.tva-n-loki-image-container {
+  width:100%;
+}
+
+.loki-n-tva .caption {
+  align-self: center;
+  padding-left:1rem
+}
+
+.sacred-timeline {
+  margin-bottom:3rem
+}
+
+
+.patric-stewart-page {
+  padding:0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.x-hero-img {
+  filter: grayscale(100%);
+}
+
+.patric-stewart-page {
+  padding-top:3.5rem
+}
+
+.wanda {
+  margin-top:3rem
+}
+
+.spider-man,.spiderman-img-grid ,.wanda ,.wanda-img-grid{
+  display:flex;
+  flex-direction: column;
+  align-items:center
+}
+
+.spiderman-img-grid,.wanda-img-grid {
+  gap:1rem;
+  align-self: stretch;
+
+}
+
+.wanda-img-container {
+  align-self: stretch;
+
+}
+
+.spider-man .text,
+ .wanda .text{
+  text-align: center;
+  margin-bottom:1.5rem
+
+}
+
+.spiderman-img-container,.wanda-img-container {
+  display: block;
+  width: 95%;
+  height: auto;
+  margin: 0 auto;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+.grain-box,
+.bubble {
+  position: relative;
+}
+
+@media (max-width:1115px) {
+  .ham-button {
+    display: block;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+  .header-right {
+    display: none;
+    
+  }
+  .microsite.portrait {
+    display: block;
+  }
+
+  .microsite.desk {
+    display: none;
+  }
+
+  .countdown {
+    bottom: 5%;
+    left:50%;
+    transform: translateX(-50%);
+    font-size:8cqw;
+  }
+
+  .doomsday-svg {
+  position: absolute;
+  top:auto;
+  bottom: 20%;
+  left: 20%;
+  width: 60%;                    /* controls the SVG size relative to the image */
+
+  }
+
+
+.doomsday-svg g path {
+    fill: white;
+  }
+
+  .trailer-div {
+  display: flex;
+  flex-direction:column;
+  align-items: space-between;
+  
+  
+} 
+  .microsite.portrait {
+    font-size: 3cqw
+  }
+
+  .video {
+  position: relative;
+  height: 80dvh;
+  width:100%;
+
+  overflow: hidden;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.steve-hero {
+  flex-direction: column;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:2rem
+}
+
+
+
+.ratio-img
+{  
+    width:100%;
+    aspect-ratio: 5/3;
+  
+}
+
+.viewport {
+    height: 100dvh;
+
+  }
+
+.steve-gallery-grid-1 { width: 100%; }
+
+.cap-image-1 {
+  width:120%;
+  height:100%;
+
+}
+
+.steve-gallery-grid-2 { width: 100%; }
+
+.doom-reason-el .text {
+  align-self: center
+  
+}
+
+.scroll-section {
+
+  margin-top: -50vh;
+}
+
+.x-men-header-img-container  {
+  min-width:100;
+  width:100%;
+  height:auto;
+  margin:none
+}
+
+.x-men-gallery {
+  margin-top: -40vh;
+}
+
+.x-men-gallery .xmg-item {
+    width: 140%;      /* bigger than the screen: the height grows with it */
+    left: -20%;       /* (100% - 150%) / 2, keeps it centred */
+  
+  }
+
+  .fantastic-4-gallery .frank-n-doom-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .frank-n-doom-img-container {
+    width: 100%;
+  }
+
+  .frank-n-doom-container .text {
+    margin-top:1rem;
+    text-align: center;
+  }
+
+}

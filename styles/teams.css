@@ -1,0 +1,123 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+/* background:none; */
+background-color: rgb(233, 231, 231);
+}
+
+.teams-page {
+  padding-top: 3.5rem;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  text-align:center
+}
+
+.avengers-header {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 2rem;
+  height: auto;
+  width: 100%;
+  margin-bottom: 3rem;
+  justify-content: center;
+}
+
+
+.wrapper-div img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.section {
+  margin-bottom:3rem
+}
+
+.cap-gallery {
+  display: grid;
+  grid-template-columns: 3fr 5fr;
+  gap: 2rem;
+  height: auto;
+  width: 100%;
+  justify-content: center;
+
+
+}
+
+.cap-gallery *.wrapper-div {
+  border: 3px solid black;
+}
+
+.falcon-gallery {
+  /* height:10rem; */
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:2rem;
+  width:70%
+}
+
+.falcon-gallery * img,
+ .thor-gallery * img,
+ .yelena-gallery * img {
+  width:20rem
+}
+
+.falcon-gallery > div
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.gallery {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap:2rem;
+  width:70%
+}
+
+.yelena-gallery * img,
+.sentry-gallery * img 
+{
+  width:25rem;
+}
+
+.wakanda-gallery {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap:2rem;
+  width:70%
+}
+
+
+.cyclops-gallery {
+  display: grid;
+  grid-template-columns: 2.5fr 3fr;
+  gap:2rem;
+  width:70%
+}
+
+.f4-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:2rem;
+  width:70%
+}
+
+.f4-gallery * img {
+  max-width:25rem
+}
+
+.wanda-gallery * img {
+  max-width:20rem
+}
+
+.doom-gallery {
+  display: grid;
+  grid-template-columns: 2.5fr 3fr;
+  gap:2rem;
+  width:70%
+}
