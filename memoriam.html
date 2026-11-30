@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A tribute to Patrick Stewart and his legacy as Professor X in the MCU.">
+  <meta name="next-page" content="./theatres.html">
+  <meta name="prev-page" content="./teams.html">
   <title>Memoriam | Comic Doom</title>
   <link href="./styles/comic-boxes.css"  rel=stylesheet>
   <link href="./styles/memoriam.css"  rel=stylesheet>
   <link href="./styles/doom.css"  rel=stylesheet>
+  <link rel="stylesheet" href="./styles/next-n-prev.css">
 </head>
+<header class="prev-chapter-cue" id="prevChapterCue" aria-live="polite">
+  <span class="cue-label">Previous chapter</span>
+  <span class="cue-target" id="prevChapterTarget">Scroll up at the top to go back</span>
+</header>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript>
@@ -109,4 +116,12 @@
   <script src="./scripts/halftone.js"></script>
   <script type="module" src="./scripts/menu.js"></script>
 </body>
+<footer class="next-chapter-cue" id="nextChapterCue" aria-live="polite">
+  <span class="cue-label">Next chapter</span>
+  <span class="cue-target" id="nextChapterTarget">Continue scrolling</span>
+  <div class="cue-track" aria-hidden="true">
+    <div class="cue-fill" id="nextChapterFill"></div>
+  </div>
+</footer>
+<script src="./scripts/next-n-prev.js"></script>
 </html>

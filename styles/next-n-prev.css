@@ -1,0 +1,13 @@
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  opacity: 1;
+  transition: opacity 150ms ease-out;
+}
+
+body.is-leaving {
+  opacity: 0;
+}

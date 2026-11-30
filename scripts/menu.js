@@ -11,6 +11,7 @@ const MENU = [
     ['index.html#spiderman', "Spiderman's Spell"],
     ['index.html#wanda', "Wanda's Obsession"],
   ] },
+  { label: 'TEAMS', href: 'teams.html' },
   { label: 'MEMORIAM', id: 'memoriam', links: [
     ['memoriam.html#loving-memory', 'In Loving Memory'],
     ['memoriam.html#legend', 'The Legend'],
@@ -24,7 +25,6 @@ const MENU = [
     ['creator.html#resume', 'Resume'],
     ['creator.html#contacts', 'Contacts'],
   ] },
-  { label: 'TEAMS', href: 'teams.html' },
 ];
 
 const currentPage = location.pathname.split('/').pop() || 'index.html';

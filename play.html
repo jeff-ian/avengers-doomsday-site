@@ -131,6 +131,27 @@
       flex: none;
     }
   }
+
+  /* ---- Site header + menu (inserted by ./scripts/menu.js, same as on the other pages) ---- */
+  /* The header is a see-through strip over the canvas, so it must not block taps on the photos
+     and stones underneath it. Only the CONTENTS button takes taps, and it gets a solid backing
+     so the word stays readable when it is over a photo. */
+  .header {
+    pointer-events: none;
+    transform-origin: 0 0;     /* the script pins it to the visible screen from this corner */
+  }
+  .contents-btn {
+    pointer-events: auto;
+    background: var(--page-bg);
+    padding: 0.15rem 0.6rem;
+  }
+
+  /* The open menu covers everything: above the minimap (1000), below the toast and modal. */
+  .menu { transform-origin: 0 0; }
+  .menu.visible { z-index: 1500; }
+
+  /* Freeze the canvas behind the open menu, so swiping in the menu does not scroll the page. */
+  html:has(.menu.visible) { overflow: hidden; }
 </style>
 
 </head>
@@ -266,6 +287,7 @@
 </div>
 <!-- <script src="./scripts/dropdown.js"></script> -->
  <script src="./scripts/halftone.js"></script>
+<script type="module" src="./scripts/menu.js"></script>
 <script src="./easter-eggs.js"></script>
 <script>
   // ---- CONFIG ----
@@ -675,6 +697,37 @@
     minimap.addEventListener('pointerup', () => { dragging = false; });
     minimap.addEventListener('pointercancel', () => { dragging = false; });
   }
+
+  // ---- Header and menu: stay on the visible screen, even when the player pinch-zooms ----
+  // Same idea as the minimap: plain position:fixed sticks to the page, not to the screen, once
+  // the page is zoomed. menu.js adds these two elements, which exist by DOMContentLoaded.
+  window.addEventListener('DOMContentLoaded', () => {
+    const vv = window.visualViewport;
+    const header = document.querySelector('.header');
+    const menu = document.getElementById('site-menu');
+    if (!vv || !header || !menu) return;   // old browser, or menu.js not on this page: CSS defaults apply
+
+    function place() {
+      const s = vv.scale;                  // 1 = not zoomed
+      const move = 'translate(' + vv.offsetLeft + 'px, ' + vv.offsetTop + 'px) scale(' + (1 / s) + ')';
+      header.style.left = '0';
+      header.style.top = '0';
+      header.style.width = (vv.width * s) + 'px';          // after the 1/s shrink it spans the screen exactly
+      header.style.transform = move;
+      menu.style.left = '0';
+      menu.style.top = '0';
+      menu.style.right = 'auto';
+      menu.style.bottom = 'auto';
+      menu.style.width = (vv.width * s) + 'px';
+      menu.style.height = (vv.height * s) + 'px';
+      menu.style.transform = move;
+    }
+
+    vv.addEventListener('resize', place);
+    vv.addEventListener('scroll', place);
+    window.addEventListener('scroll', place, { passive: true });
+    place();
+  });
 
   // ---- STEP 8: Easter egg clicks ----
   const foundEggs = new Set();   // which stones have been clicked so far

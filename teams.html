@@ -4,12 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Meet the teams of Avengers: Doomsday: Avengers, Wakandans, Fantastic Four, X-Men and Dr Doom's Acolytes.">
+  <meta name="next-page" content="./memoriam.html">
+  <meta name="prev-page" content="./index.html">
   <title>Teams | Comic Doom</title>
   <link href="./styles/doom.css" rel="stylesheet">
   <link rel="stylesheet" href="./styles/comic-boxes.css">
   <link rel="stylesheet" href="styles/teams.css">
+  <link rel="stylesheet" href="./styles/next-n-prev.css">
 </head>
 <body>
+  <header class="prev-chapter-cue" id="prevChapterCue" aria-live="polite">
+    <span class="cue-label">Previous chapter</span>
+    <span class="cue-target" id="prevChapterTarget">Scroll up at the top to go back</span>
+  </header>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript>
     <nav class="noscript-nav" aria-label="Site menu">
@@ -21,473 +29,483 @@
       <a href="creator.html">Creator</a>
     </nav>
   </noscript>
-  
+
   <main id="main">
 
-  <div class="teams-page">
-    <div class="mb-4">
-      <h1 class="sub-heading">Teams</h1>
-      <div>Let's look at the teams involved in this conflict and their descriptions.</div>
-    </div>
-    <div class="flip-wrap">
-      <div class="flip-page">
-        <div class="avengers">
-          <div class="section">
-            <h2 class="sub-heading">The Avengers</h2>
-            <div class="avengers-header">
-              <div>
-                <div>
-                  <div class="comic-box comic-box--red comic-box--w-full comic-box--flush">
-                    <p class="text">
-                      Initiated by S.H.I.E.L.D. as a rapid-response defense protocol, this coalition unites enhanced individuals to neutralize planetary and cosmic-level crises.
-                    </p>
-                  </div>
-                  <img src="./images/comic-team-avengers.jpg" alt="The Avengers team in the comics" loading="lazy" decoding="async">
-                </div>
-              </div>
-              <div>
-                <div>
-                  <img src="./images/nick-fury.jpg" alt="Nick Fury" loading="lazy" decoding="async">
-                  <div class="comic-box comic-box--gray comic-box--w-full comic-box--flush">
-                    <p class="text">
-                      Nick Fury, Director of S.H.I.E.L.D
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <div class="teams-page">
+      <div class="mb-4">
+        <h1 class="sub-heading">Teams</h1>
+        <div>Let's look at the teams involved in this conflict and their descriptions.</div>
+      </div>
 
-            <div class="row-center">
-              <div class="w-70">
+      <!-- ===================== AVENGERS ===================== -->
+      <div class="flip-wrap">
+        <div class="flip-page">
+          <div class="avengers">
+            <div class="section">
+              <h2 class="sub-heading">The Avengers</h2>
+              <div class="avengers-header">
                 <div>
-                  <img src="./images/team-avengers.jpg" alt="The Avengers team in the films" loading="lazy" decoding="async">
-                  <div class="comic-box comic-box--red comic-box--w-full comic-box--flush">
-                    <p class="text">
-                      Avengers. Battle of New York.
-                    </p>
+                  <div>
+                    <div class="comic-box comic-box--red comic-box--w-full comic-box--flush">
+                      <p class="text">
+                        Initiated by S.H.I.E.L.D. as a rapid-response defense protocol, this coalition unites enhanced individuals to neutralize planetary and cosmic-level crises.
+                      </p>
+                    </div>
+                    <img src="./images/comic-team-avengers.jpg" alt="The Avengers team in the comics" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <img src="./images/nick-fury.jpg" alt="Nick Fury" loading="lazy" decoding="async">
+                    <div class="comic-box comic-box--gray comic-box--w-full comic-box--flush">
+                      <p class="text">
+                        Nick Fury, Director of S.H.I.E.L.D
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div> <!-- closes first .section -->
 
-          <div class="section">
-            <h3 class="sub-heading">The Leader</h3>
-            <div class="comic-box comic-box--blue comic-box--w-70 comic-box--flush">
+              <div class="row-center">
+                <div class="w-70">
+                  <div>
+                    <img src="./images/team-avengers.jpg" alt="The Avengers team in the films" loading="lazy" decoding="async">
+                    <div class="comic-box comic-box--red comic-box--w-full comic-box--flush">
+                      <p class="text">
+                        Avengers. Battle of New York.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- closes first .section -->
+
+            <div class="section">
+              <h3 class="sub-heading">The Leader</h3>
+              <div class="comic-box comic-box--blue comic-box--w-70 comic-box--flush">
+                <p class="text">
+                  Steve Rogers (Captain America) A Super Soldier with enhanced strength, sharp combat skills, and a vibranium shield. He formerly led the Avengers before passing the mantle to Sam Wilson (Falcon).
+                </p>
+              </div>
+
+              <div class="cap-gallery">
+                <div>
+                  <img src="./images/comic-cap.jpg" alt="Captain America in the comics" loading="lazy" decoding="async">
+                </div>
+                <div>
+                  <img src="./images/cap.jpg" alt="Captain America in the films" loading="lazy" decoding="async">
+                </div>
+              </div>
+
+              <div class="falcon section">
+                <div class="comic-box comic-box--red comic-box--w-70 comic-box--flush">
+                  <p class="text">
+                    Sam Wilson (Falcon / Captain America) A military pilot with flight capabilities, Wakandan wings, armored suit tech, and a vibranium shield. He took on the Captain America mantle after Steve Rogers passed it to him.
+                  </p>
+                </div>
+                <div class="row-center">
+                  <div class="falcon-gallery">
+                    <div>
+                      <img src="./images/falcon.jpg" alt="Falcon in the films" loading="lazy" decoding="async">
+                    </div>
+                    <div>
+                      <img src="./images/new-cap.jpg" alt="The new Captain America in the films" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                </div>
+              </div> <!-- closes .falcon.section -->
+
+              <div class="hitters">
+                <h3 class="sub-heading">Heavy Hitters</h3>
+                <h4 class="sub-heading">Thor Odinson</h4>
+                <div class="comic-box comic-box--slate comic-box--text-light comic-box--border-black comic-box--w-70">
+                  <p class="text">
+                    As the Asgardian God of Thunder, Thor is one of the strongest beings on Earth. He controls lightning, has immense physical strength and durability, and wields the axe Stormbreaker, which allows him to summon the Bifrost and channel massive amounts of energy. He handles the large-scale, cosmic threats that other heroes can't match physically.
+                  </p>
+                </div>
+                <div class="row-center">
+                  <div class="gallery">
+                    <div>
+                      <img src="./images/thor-comic.jpg" alt="Thor in the comics" loading="lazy" decoding="async">
+                    </div>
+                    <div>
+                      <img src="./images/thor.jpg" alt="Thor in the films" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                </div>
+
+                <h4 class="sub-heading">Shang-Chi</h4>
+                <div class="comic-box comic-box--red comic-box--border-black comic-box--w-70">
+                  <p class="text">
+                    Shang-Chi is a master martial artist who also wields the Ten Rings, a set of ancient, powerful weapons passed down from his father. The rings give him long-range energy attacks, enhanced strength, and defensive barriers. Because the true origin and full power of the rings are still unknown, his abilities bring a major unpredictable advantage to a fight.
+                  </p>
+                </div>
+                <div class="row-center">
+                  <div class="gallery">
+                    <div>
+                      <img src="./images/shang-chi-comics.jpg" alt="Shang-Chi in the comics" loading="lazy" decoding="async">
+                    </div>
+                    <div>
+                      <img src="./images/shang-chi.jpeg" alt="Shang-Chi in the films" loading="lazy" decoding="async">
+                    </div>
+                  </div>
+                </div>
+              </div> <!-- closes .hitters -->
+            </div> <!-- closes second .section -->
+          </div> <!-- closes .avengers -->
+        </div> <!-- closes 1st .flip-page -->
+      </div> <!-- closes 1st .flip-wrap -->
+
+      <!-- ===================== THUNDERBOLTS ===================== -->
+      <div class="flip-wrap">
+        <div class="flip-page">
+          <div class="thunderbolts">
+            <h2 class="sub-heading">Thunderbolts/New Avengers</h2>
+            <div class="comic-box comic-box--black comic-box--text-light comic-box--border-yellow comic-box--w-70">
               <p class="text">
-                Steve Rogers (Captain America) A Super Soldier with enhanced strength, sharp combat skills, and a vibranium shield. He formerly led the Avengers before passing the mantle to Sam Wilson (Falcon).
+                Brought together on a covert mission by CIA Director Valentina, this group of former assassins and outlaws united after realizing she had set them up to eliminate one another. Now calling themselves the New Avengers, they have stepped into the role of protecting Earth in the absence of the original team.
+              </p>
+            </div>
+            <div class="row-center">
+              <div class="w-60 self-center">
+                <img src="./images/thunderbolts.jpg" alt="The Thunderbolts team" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <h3 class="sub-heading">Leader</h3>
+            <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
+              <p class="text">
+                Yelena Belova, trained from childhood in the Red Room as a Black Widow assassin, is a master of espionage, hand-to-hand combat, and tactical infiltration. Following the death of her adoptive sister Natasha Romanoff, Yelena stepped up as the field leader of the Thunderbolts.
+              </p>
+            </div>
+            <div class="row-center">
+              <div class="gallery yelena-gallery">
+                <div><img src="./images/yelena-comics.jpg" alt="Yelena Belova in the comics" loading="lazy" decoding="async"></div>
+                <div><img src="./images/yelena.jpg" alt="Yelena Belova in the films" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+            <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
+              <p class="text">
+                She keeps the volatile team grounded, relying on sharp instincts, adaptability, and personal loyalty to hold a group of former outlaws together.
               </p>
             </div>
 
-            <div class="cap-gallery">
-              <div>
-                <img src="./images/comic-cap.jpg" alt="Captain America in the comics" loading="lazy" decoding="async">
+            <h3 class="sub-heading">Heavy Hitter</h3>
+            <h4 class="sub-heading">Sentry</h4>
+            <div class="comic-box comic-box--black comic-box--text-light comic-box--border-black comic-box--w-70">
+              <p class="text">
+                Sentry (Robert Reynolds) is an artificially enhanced human who survived an experimental Super Soldier program, becoming the Sentry. Often described as stronger than all the original Avengers combined, he possesses immense strength, flight, near-invulnerability, telekinesis, and energy manipulation.
+              </p>
+            </div>
+            <div class="row-center">
+              <div class="gallery sentry-gallery">
+                <div><img src="./images/sentry-comics.jpg" alt="The Sentry in the comics" loading="lazy" decoding="async"></div>
+                <div><img src="./images/sentry.jpg" alt="The Sentry in the films" loading="lazy" decoding="async"></div>
               </div>
-              <div>
-                <img src="./images/cap.jpg" alt="Captain America in the films" loading="lazy" decoding="async">
+            </div>
+            <div class="comic-box comic-box--black comic-box--text-light comic-box--border-black comic-box--w-70">
+              <p class="text">
+                While his raw power makes him the team's strongest asset in a major battle, he has to keep his abilities in check to prevent his destructive dark alter ego, The Void, from taking over.
+              </p>
+            </div>
+            <div class="row-center">
+              <img src="./images/void-comics.jpg" class="img-25" alt="The Void in the comics" loading="lazy" decoding="async">
+            </div>
+          </div> <!-- closes .thunderbolts -->
+        </div> <!-- closes 2nd .flip-page -->
+      </div> <!-- closes 2nd .flip-wrap -->
+
+      <!-- ===================== WAKANDA & TALOKAN ===================== -->
+      <div class="flip-wrap">
+        <div class="flip-page">
+          <div class="wakanda-talokan">
+            <div class="section">
+              <h2 class="sub-heading">Wakandans and Talokan</h2>
+              <div class="comic-box comic-box--midnight comic-box--text-light comic-box--w-70">
+                <p class="text">
+                  Wakanda &amp; Talokan are two hidden kingdoms built on vibranium—Wakanda in East Africa, and Talokan beneath the Atlantic Ocean. Both used the rare metal to build advanced technology while fiercely guarding their cultures. Now bound by a fragile alliance, they combine Wakanda's elite ground forces with Talokan's superhuman underwater army.
+                </p>
+              </div>
+              <div class="col-center">
+                <div class="wakanda-gallery gallery">
+                  <div>
+                    <img src="./images/dora-milaje.jpg" alt="The Dora Milaje, Wakanda’s royal guard" loading="lazy" decoding="async">
+                    <div class="comic-box comic-box--midnight comic-box--text-light comic-box--w-wide">
+                      <p class="text">
+                        The Dora Milaje (an elite, all-female special forces unit that serves as the royal bodyguards, intelligence agency, and primary defenders of Wakanda and its monarch).
+                      </p>
+                    </div>
+                  </div>
+                  <div>
+                    <img src="./images/talokan.jpeg" alt="Talokan, the underwater kingdom" loading="lazy" decoding="async">
+                    <div class="comic-box comic-box--teal comic-box--text-light comic-box--w-full">
+                      <p class="text">
+                        Member of the underwater kingdom, Talokan
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="falcon section">
-              <div class="comic-box comic-box--red comic-box--w-70 comic-box--flush">
-                <p class="text">
-                  Sam Wilson (Falcon / Captain America) A military pilot with flight capabilities, Wakandan wings, armored suit tech, and a vibranium shield. He took on the Captain America mantle after Steve Rogers passed it to him.
-                </p>
-              </div>
-              <div class="row-center">
-                <div class="falcon-gallery">
-                  <div>
-                    <img src="./images/comic-falcon.jpg" alt="Falcon in the comics" loading="lazy" decoding="async">
+            <div class="section">
+              <div>
+                <h3 class="sub-heading">Leaders</h3>
+                <div class="grid-2 gap-4">
+                  <div class="col-middle">
+                    <h4 class="sub-heading">Shuri</h4>
+                    <div>
+                      <img src="./images/shuri.jpg" class="img-50" alt="Shuri" loading="lazy" decoding="async">
+                    </div>
+                    <div class="comic-box comic-box--midnight comic-box--text-light comic-box--w-full">
+                      <p class="text">
+                        Shuri. Took the Black Panther Mantle from her late brother T’Challa
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <img src="./images/falcon.jpg" alt="Falcon in the films" loading="lazy" decoding="async">
-                  </div>
-                  <div>
-                    <img src="./images/comic-new-cap.jpeg" alt="The new Captain America in the comics" loading="lazy" decoding="async">
-                  </div>
-                  <div>
-                    <img src="./images/new-cap.jpg" alt="The new Captain America in the films" loading="lazy" decoding="async">
+
+                  <div class="col-center">
+                    <h4 class="sub-heading">Namor</h4>
+                    <div class="comic-box comic-box--teal comic-box--text-light comic-box--w-30ch">
+                      <p class="text">
+                        The underwater mutant king of Talokan
+                      </p>
+                    </div>
+                    <div>
+                      <img src="./images/namor.jpeg" class="img-20" alt="Namor" loading="lazy" decoding="async">
+                    </div>
                   </div>
                 </div>
               </div>
-            </div> <!-- closes .falcon.section -->
+            </div>
 
-            <div class="hitters">
+            <div class="section">
               <h3 class="sub-heading">Heavy Hitters</h3>
-              <div>Thor Odinson</div>
-              <div class="comic-box comic-box--slate comic-box--text-light comic-box--border-black comic-box--w-70">
+              <div class="comic-box comic-box--teal comic-box--text-light comic-box--w-70">
                 <p class="text">
-                  As the Asgardian God of Thunder, Thor is one of the strongest beings on Earth. He controls lightning, has immense physical strength and durability, and wields the axe Stormbreaker, which allows him to summon the Bifrost and channel massive amounts of energy. He handles the large-scale, cosmic threats that other heroes can't match physically.
+                  Namor is a centuries-old mutant. He breathes both air and water, flies using wings on his ankles, and wields immense physical strength alongside a vibranium spear—making him a dominant force on land or sea.
                 </p>
               </div>
-              <div class="row-center">
-                <div class="gallery">
-                  <div>
-                    <img src="./images/thor-comic.jpg" alt="Thor in the comics" loading="lazy" decoding="async">
-                  </div>
-                  <div>
-                    <img src="images/thor.jpg" alt="Thor in the films" loading="lazy" decoding="async">
-                  </div>
+            </div>
+          </div> <!-- closes .wakanda-talokan -->
+        </div> <!-- closes 3rd .flip-page -->
+      </div> <!-- closes 3rd .flip-wrap -->
+
+      <!-- ===================== X-MEN ===================== -->
+      <div class="flip-wrap">
+        <div class="flip-page">
+          <div class="x-men">
+            <h2 class="sub-heading">X-Men</h2>
+            <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
+              <p class="text">
+                A team of mutants born with the X-gene, trained to control their abilities and defend Earth from threats that target their kind.
+              </p>
+            </div>
+
+            <div class="row-center">
+              <div class="gallery">
+                <div>
+                  <img src="./images/x-men.jpg" alt="The X-Men team in the films" loading="lazy" decoding="async">
+                </div>
+                <div>
+                  <img src="./images/x-men-comics.jpg" alt="The X-Men team in the comics" loading="lazy" decoding="async">
                 </div>
               </div>
+            </div>
 
-              <div>Shang-Chi</div>
-              <div class="comic-box comic-box--red comic-box--border-black comic-box--w-70">
-                <p class="text">
-                  Shang-Chi is a master martial artist who also wields the Ten Rings, a set of ancient, powerful weapons passed down from his father. The rings give him long-range energy attacks, enhanced strength, and defensive barriers. Because the true origin and full power of the rings are still unknown, his abilities bring a major unpredictable advantage to a fight.
-                </p>
-              </div>
-              <div class="row-center">
-                <div class="gallery">
-                  <div>
-                    <img src="./images/shang-chi-comics.jpg" alt="Shang-Chi in the comics" loading="lazy" decoding="async">
-                  </div>
-                  <div>
-                    <img src="images/shang-chi.jpeg" alt="Shang-Chi in the films" loading="lazy" decoding="async">
-                  </div>
+            <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
+              <p class="text">
+                The team comprises graduates of Xavier’s School for Gifted Youngsters, led by Professor X. The school mentors mutants and provides a community where they are accepted and treated as equals.
+              </p>
+            </div>
+
+            <h3 class="sub-heading">Leaders</h3>
+            <h4 class="sub-heading">Professor Charles Xavier</h4>
+            <div class="row-center">
+              <div class="gallery">
+                <div>
+                  <img src="./images/x.jpg" alt="Professor X in the films" loading="lazy" decoding="async">
+                </div>
+                <div>
+                  <img src="./images/x-comics.jpg" alt="Professor X in the comics" loading="lazy" decoding="async">
                 </div>
               </div>
-            </div> <!-- closes .hitters -->
-          </div> <!-- closes second .section -->
-        </div> <!-- closes .avengers -->
-      </div>
-    </div>
+            </div>
 
-    <div class="flip-wrap">
-      <div class="flip-page">
-        <div class="thunderbolts">
-          <h2 class="sub-heading">Thunderbolts/New Avengers</h2>
-          <div class="comic-box comic-box--black comic-box--text-light comic-box--border-yellow comic-box--w-70">
+            <div class="comic-box comic-box--blue comic-box--w-30ch">
+              <p class="text">
+                Powerful telepath. Alpha level mutant
+              </p>
+            </div>
+
+            <h4 class="sub-heading">Cyclops</h4>
+            <div class="row-center">
+              <div class="cyclops-gallery">
+                <div>
+                  <img src="./images/scott.jpg" alt="Scott Summers, also known as Cyclops" loading="lazy" decoding="async">
+                  <div class="comic-box comic-box--red comic-box--w-full">
+                    <p class="text">
+                      X-Men's tactical field leader in combat.
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <img src="./images/cyclops-comics-leader.jpeg" alt="Cyclops leading the X-Men in the comics" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+
+            <h3 class="sub-heading">Heavy Hitters</h3>
+            <div class="row-center">
+              <div class="cyclops-gallery">
+                <div>
+                  <img src="./images/cyclops-comics-heavy-hitter.jpg" alt="Cyclops firing his optic blast in the comics" loading="lazy" decoding="async">
+                </div>
+                <div>
+                  <img src="./images/cyclops.jpg" alt="Cyclops in the films" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+
+            <div class="comic-box comic-box--red comic-box--w-70">
+              <p class="text">
+                Cyclops is an alpha-level mutant whose eyes emit powerful beams of concussive kinetic energy. He uses a specialized ruby-quartz visor to control and focus their intensity in battle.
+              </p>
+            </div>
+          </div> <!-- closes .x-men -->
+        </div> <!-- closes 4th .flip-page -->
+      </div> <!-- closes 4th .flip-wrap -->
+
+      <!-- ===================== FANTASTIC FOUR ===================== -->
+      <div class="flip-wrap">
+        <div class="flip-page">
+          <h2 class="sub-heading">The Fantastic Four</h2>
+          <div class="comic-box comic-box--sky comic-box--text-light comic-box--w-70">
             <p class="text">
-              Brought together on a covert mission by CIA Director Valentina, this group of former assassins and outlaws united after realizing she had set them up to eliminate one another. Now calling themselves the New Avengers, they have stepped into the role of protecting Earth in the absence of the original team.
+              A family of four astronauts who gained superhuman abilities after a space mission exposed them to cosmic radiation. They stand as Earth-828's sole protectors. They share a direct personal history with their universe's Victor von Doom.
             </p>
           </div>
           <div class="row-center">
-            <div class="w-60 self-center">
-              <img src="./images/thunderbolts.jpg" alt="The Thunderbolts team" loading="lazy" decoding="async">
+            <div class="f4-gallery">
+              <div><img src="./images/f4-comics.jpg" alt="The Fantastic Four in the comics" loading="lazy" decoding="async"></div>
+              <div><img src="./images/f4.jpg" alt="The Fantastic Four in the films" loading="lazy" decoding="async"></div>
             </div>
           </div>
 
           <h3 class="sub-heading">Leader</h3>
-          <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
-            <p class="text">
-              Yelena Belova, trained from childhood in the Red Room as a Black Widow assassin, is a master of espionage, hand-to-hand combat, and tactical infiltration. Following the death of her adoptive sister Natasha Romanoff, Yelena stepped up as the field leader of the Thunderbolts.
-            </p>
-          </div>
+          <h4 class="sub-heading">Reed Richards</h4>
           <div class="row-center">
-            <div class="gallery yelena-gallery">
-              <div><img src="./images/yelena-comics.jpg" alt="Yelena Belova in the comics" loading="lazy" decoding="async"></div>
-              <div><img src="./images/yelena.jpg" alt="Yelena Belova in the films" loading="lazy" decoding="async"></div>
-            </div>
-          </div>
-          <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
-            <p class="text">
-              She keeps the volatile team grounded, relying on sharp instincts, adaptability, and personal loyalty to hold a group of former outlaws together.
-            </p>
-          </div>
-          <h3 class="sub-heading">Heavy Hitter</h3>
-          <h4 class="sub-heading">Sentry</h4>
-          <div class="comic-box comic-box--black comic-box--text-light comic-box--border-black comic-box--w-70">
-            <p class="text">
-              Sentry (Robert Reynolds)is an artificially enhanced human who survived an experimental Super Soldier program, becoming the Sentry. Often described as stronger than all the original Avengers combined, he possesses immense strength, flight, near-invulnerability, telekinesis, and energy manipulation. She keeps the volatile team grounded, relying on sharp instincts, adaptability, and personal loyalty to hold a group of former outlaws together.
-            </p>
-          </div>
-          <div class="row-center">
-            <div class="gallery sentry-gallery">
-              <div><img src="./images/sentry-comics.jpg" alt="The Sentry in the comics" loading="lazy" decoding="async"></div>
-              <div><img src="./images/sentry.jpg" alt="The Sentry in the films" loading="lazy" decoding="async"></div>
-            </div>
-          </div>
-          <div class="comic-box comic-box--black comic-box--text-light comic-box--border-black comic-box--w-70">
-            <p class="text">
-              While his raw power makes him the team's strongest asset in a major battle, he has to keep his abilities in check to prevent his destructive dark alter ego, The Void, from taking over.
-            </p>
-          </div>
-          <div class="row-center">
-            <img src="images/void-comics.jpg" class="img-25" alt="The Void in the comics" loading="lazy" decoding="async">
-          </div>
-        </div> <!-- closes .thunderbolts -->
-      </div>
-    </div>
-
-    <div class="flip-wrap">
-      <div class="flip-page">
-        <div class="wakanda-talokan">
-          <div class="section">
-            <h2 class="sub-heading">Wakandans and Talokan</h2>
-            <div class="comic-box comic-box--midnight comic-box--text-light comic-box--w-70">
-              <p class="text">
-                Wakanda & Talokan are two hidden kingdoms built on vibranium—Wakanda in East Africa, and Talokan beneath the Atlantic Ocean. Both used the rare metal to build advanced technology while fiercely guarding their cultures. Now bound by a fragile alliance, they combine Wakanda's elite ground forces with Talokan's superhuman underwater army.
-              </p>
-            </div>
-            <div class="col-center">
-              <div class="wakanda-gallery gallery">
-                <div>
-                  <img src="./images/dora-milaje.jpg" alt="The Dora Milaje, Wakanda’s royal guard" loading="lazy" decoding="async">
-                  <div class="comic-box comic-box--midnight comic-box--text-light comic-box--w-wide">
-                    <p class="text">
-                      The Dora Milage(an elite, all-female special forces unit that serves as the royal bodyguards, intelligence agency, and primary defenders of Wakanda and its monarch).
-                    </p>
-                  </div>
-                </div>
-                <div>
-                  <img src="./images/talokan.jpeg" alt="Talokan, the underwater kingdom" loading="lazy" decoding="async">
-                  <div class="comic-box comic-box--teal comic-box--text-light comic-box--w-full">
-                    <p class="text">
-                      Member of the underwater Kingdom,Talokan
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section">
-            <div>
-              <h3 class="sub-heading">Leaders</h3>
-              <div class="grid-2 gap-4">
-                <div class="col-middle">
-                  <h4 class="sub-heading">Shuri</h4>
-                  <div>
-                    <img src="./images/shuri.jpg" class="img-50" alt="Shuri" loading="lazy" decoding="async">
-                  </div>
-                  <div class="comic-box comic-box--midnight comic-box--text-light comic-box--w-full">
-                    <p class="text">
-                      Shuri.Took the Black Panther Mantle from her late brother T’Challa
-                    </p>
-                  </div>
-                </div>
-
-                <div class="col-center">
-                  <h4 class="sub-heading">Namor</h4>
-                  <div class="comic-box comic-box--teal comic-box--text-light comic-box--w-30ch">
-                    <p class="text">
-                      The underwater mutant king of Talokan
-                    </p>
-                  </div>
-                  <div>
-                    <img src="./images/namor.jpeg" class="img-20" alt="Namor" loading="lazy" decoding="async">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section">
-            <h3 class="sub-heading">Heavy Hitters</h3>
-            <div class="comic-box comic-box--teal comic-box--text-light comic-box--w-70">
-              <p class="text">
-                Namor is a centuries-old mutant . He breathes both air and water, flies using wings on his ankles, and wields immense physical strength alongside a vibranium spear—making him a dominant force on land or sea.
-              </p>
-            </div>
-          </div>
-        </div> <!-- closes .wakanda-talokan -->
-      </div> <!-- closes 3rd .flip-page -->
-    </div> <!-- closes 3rd .flip-wrap -->
-
-    <div class="flip-wrap">
-      <div class="flip-page">
-        <div class="x-men">
-          <h2 class="sub-heading">X-Men</h2>
-          <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
-            <p class="text">
-              A team of mutants born with the X-gene, trained to control their abilities and defend Earth from threats that target their kind.
-            </p>
-          </div>
-
-          <div class="row-center">
-            <div class="gallery">
+            <div class="f4-gallery">
               <div>
-                <img src="./images/x-men.jpg" alt="The X-Men team in the films" loading="lazy" decoding="async">
+                <img src="./images/mr-fantastic-comics.jpg" alt="Mister Fantastic in the comics" loading="lazy" decoding="async">
               </div>
               <div>
-                <img src="./images/x-men-comics.jpg" alt="The X-Men team in the comics" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </div>
-
-          <div class="comic-box comic-box--yellow comic-box--border-black comic-box--w-70">
-            <p class="text">
-              The team comprises graduates of Xavier’s School for Gifted Youngsters, led by Professor X. The school mentors mutants and provides a community where they are accepted and treated as equals.
-            </p>
-          </div>
-
-          <h3 class="sub-heading">Leaders</h3>
-          <h4 class="sub-heading">Professor Charles Xavier</h4>
-          <div class="row-center">
-            <div class="gallery">
-              <div>
-                <img src="./images/x.jpg" alt="Professor X in the films" loading="lazy" decoding="async">
-              </div>
-              <div>
-                <img src="./images/x-comics.jpg" alt="Professor X in the comics" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </div>
-
-          <div class="comic-box comic-box--blue comic-box--w-30ch">
-            <p class="text">
-              Powerful telepath.Alpha level mutant
-            </p>
-          </div>
-
-          <h4 class="sub-heading">Cyclops</h4>
-          <div class="row-center">
-            <div class="cyclops-gallery">
-              <div>
-                <img src="./images/scott.jpg" alt="Scott Summers, also known as Cyclops" loading="lazy" decoding="async">
-                <div class="comic-box comic-box--red comic-box--w-full">
-                  <p class="text">
-                    X-Men's tactical field leader in combat.
-                  </p>
-                </div>
-              </div>
-              <div>
-                <img src="./images/cyclops-comics-leader.jpg" alt="Cyclops leading the X-Men in the comics" loading="lazy" decoding="async">
+                <img src="./images/mr-fantastic.jpg" alt="Mister Fantastic in the films" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
 
           <h3 class="sub-heading">Heavy Hitters</h3>
+          <h4 class="sub-heading">Franklin Richards</h4>
           <div class="row-center">
-            <div class="cyclops-gallery">
+            <div class="f4-gallery">
               <div>
-                <img src="./images/cyclops-comics-heavy-hitter.jpeg" alt="Cyclops firing his optic blast in the comics" loading="lazy" decoding="async">
+                <img src="./images/frank-comic.jpg" alt="Franklin Richards in the comics" loading="lazy" decoding="async">
               </div>
               <div>
-                <img src="./images/cyclops.jpg" alt="Cyclops in the films" loading="lazy" decoding="async">
+                <img src="./images/frank-n-doom.jpg" alt="Franklin Richards with Doctor Doom" loading="lazy" decoding="async">
+                <div class="comic-box comic-box--black comic-box--text-sky comic-box--w-30ch">
+                  <p class="text">
+                    Young son of Reed Richards and Sue Storm, Franklin was born wielding the Power Cosmic. Despite being just a child, he is arguably the most powerful being in the multiverse—capable of warping reality, manipulating cosmic energy, and even resurrecting the dead.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> <!-- closes 5th .flip-page -->
+      </div> <!-- closes 5th .flip-wrap -->
+
+      <!-- ===================== DOOM & SYNDICATES ===================== -->
+      <div class="flip-wrap">
+        <div class="flip-page">
+          <h2 class="sub-heading">Doom and his syndicates</h2>
+          <h3 class="sub-heading">Sentinels</h3>
+
+          <div class="row-center">
+            <div class="gallery">
+              <div>
+                <img src="./images/comic-sentinels.jpg" alt="The Sentinels in the comics" loading="lazy" decoding="async">
+              </div>
+              <div>
+                <img src="./images/sentinels.jpg" alt="The Sentinels in the films" loading="lazy" decoding="async">
+                <div class="comic-box comic-box--ink comic-box--text-green comic-box--w-full">
+                  <p class="text">
+                    Developed by Bolivar Trask to track and eliminate mutants carrying the X-gene, Sentinels are giant, combat-ready machines built specifically to hunt powered targets. In X-Men: Days of Future Past, evolved Sentinels adapted to counter mutant abilities and nearly brought mutants to extinction, making them a persistent, lethal threat.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="comic-box comic-box--red comic-box--w-70">
+          <h3 class="sub-heading">Dr Doom's Acolytes</h3>
+
+          <div class="row-center gap-2 stack-tablet">
+            <img src="./images/latverian-witches.jpeg" class="img-50" alt="The Latverian witches" loading="lazy" decoding="async">
+            <div class="comic-box comic-box--ink comic-box--text-green comic-box--border-black comic-box--w-30ch comic-box--align-start">
+              <p class="text">
+                Doom operates alongside four figures in the conflict: the confirmed Scarlet Witch (Wanda Maximoff) and three masked, unconfirmed operatives (two female, one male—rumored to be Latverian loyalist Boris). Composed of powerful witches and wizards, this cabal weaponizes dark sorcery and chaos magic as Doom’s mystical strike force.
+              </p>
+            </div>
+          </div>
+
+          <div class="row-center mt-4">
+            <div class="gallery wakanda-gallery">
+              <div>
+                <img src="./images/red-witch.jpg" alt="The Scarlet Witch" loading="lazy" decoding="async">
+                <div class="comic-box comic-box--maroon comic-box--border-black comic-box--w-30ch">
+                  <p class="text">
+                    Wanda Maximoff / The Scarlet Witch
+                  </p>
+                </div>
+              </div>
+              <div>
+                <img src="./images/wanda.jpg" alt="Wanda Maximoff" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Victor Von Doom</h3>
+          <div class="comic-box comic-box--teal comic-box--text-green comic-box--w-70">
             <p class="text">
-              Cyclops is an alpha-level mutant whose eyes emit powerful beams of concussive kinetic energy .He uses a specialized ruby-quartz visor to control and focus their intensity in battle.
+              Ruler of Latveria and the central threat of Avengers: Doomsday, Victor von Doom combines genius-level intellect rivaling Reed Richards and Tony Stark with deep mastery of magic and sorcery. Driven by ambition, control, and ruthless strategy, he poses both a scientific and mystical threat across realities.
             </p>
           </div>
-        </div> <!-- closes .x-men -->
-      </div> <!-- closes 4th .flip-page -->
-    </div> <!-- closes 4th .flip-wrap -->
-    <div class="flip-wrap">
-     <div class="flip-page">
-      <h2 class="sub-heading">The Fantastic Four</h2>
-      <div class="comic-box comic-box--sky comic-box--text-light comic-box--w-70">
-          <p class="text">
-            A family of four astronauts who gained superhuman abilities after a space mission exposed them to cosmic radiation.They stand as Earth-828's sole protectors. They  share a direct personal history with their universe's Victor von Doom.
-          </p>
-      </div>
-      <div class="row-center">
-        <div class="f4-gallery">
-          <div><img src="./images/f4-comics.jpg" alt="The Fantastic Four in the comics" loading="lazy" decoding="async"></div>
-          <div><img src="./images/f4.jpg" alt="The Fantastic Four in the films" loading="lazy" decoding="async"></div>
-        </div>
-      </div>
-      <h3 class="sub-heading">Leader</h3>
-      <h4 class="sub-heading">Reed Richards</h4>
-      <div class="row-center">
-      <div class="f4-gallery">
-        <div>
-          <img src="images/mr-fantastic-comics.jpg" alt="Mister Fantastic in the comics" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <img src="images/mr-fantastic.jpg" alt="Mister Fantastic in the films" loading="lazy" decoding="async">
-        </div>
-      </div>
-      </div>
-      <h3 class="sub-heading">Heavy Hitters</h3>
-      <h4 class="sub-heading">Franklin Richards</h4>
-      <div class="row-center">
-      <div class="f4-gallery">
-        <div><img src="./images/frank-comic.jpg" alt="Franklin Richards in the comics" loading="lazy" decoding="async"></div>
-        <div>
-          <img src="./images/frank-n-doom.jpg" alt="Franklin Richards with Doctor Doom" loading="lazy" decoding="async">
-          <div class="comic-box comic-box--black comic-box--text-sky comic-box--w-30ch">
-       <p class="text">
-        Young son of Reed Richards and Sue Storm, Franklin was born wielding the Power Cosmic. Despite being just a child, he is arguably the most powerful being in the multiverse—capable of warping reality, manipulating cosmic energy, and even resurrecting the dead.
-       </p>
+          <div class="row-center">
+            <div class="doom-gallery">
+              <div>
+                <img src="./images/doom.jpg" alt="Doctor Doom in the films" loading="lazy" decoding="async">
+              </div>
+              <div>
+                <img src="./images/comic-doom.jpg" alt="Doctor Doom in the comics" loading="lazy" decoding="async">
+              </div>
+            </div>
           </div>
+        </div> <!-- closes 6th .flip-page -->
+      </div> <!-- closes 6th .flip-wrap -->
 
-        </div>
-      </div>
-      </div>
-     </div>
-    </div>
-
-    <div class="flip-wrap">
-  <div class="flip-page">
-    <h2 class="sub-heading">Doom and his syndicates</h2>
-    <h3 class="sub-heading">Sentinels</h3>
-
-    <div class="row-center">
-      <div class="gallery">
-        <div>
-          <img src="./images/comic-sentinels.jpg" alt="The Sentinels in the comics" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <img src="./images/sentinels.jpg" alt="The Sentinels in the films" loading="lazy" decoding="async">
-          <div class="comic-box comic-box--ink comic-box--text-green comic-box--w-full">
-            <p class="text">
-              Developed by Bolivar Trask to track and eliminate mutants carrying the X-gene, Sentinels are giant, combat-ready machines built specifically to hunt powered targets. In X-Men: Days of Future Past, evolved Sentinels adapted to counter mutant abilities and nearly brought mutants to extinction, making them a persistent, lethal threat.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="sub-heading">Dr Doom's Acolytes</h3>
-
-    <div class="row-center gap-2 stack-tablet">
-      <img src="./images/latverian-witches.jpeg" class="img-50" alt="The Latverian witches" loading="lazy" decoding="async">
-      <div class="comic-box comic-box--ink comic-box--text-green comic-box--border-black comic-box--w-30ch comic-box--align-start">
-        <p class="text">
-          Doom operates alongside four figures in the conflict: the confirmed Scarlet Witch (Wanda Maximoff) and three masked, unconfirmed operatives (two female, one male—rumored to be Latverian loyalist Boris). Composed of powerful witches and wizards, this cabal weaponizes dark sorcery and chaos magic as Doom’s mystical strike force
-        </p>
-      </div>
-    </div>
-
-    <div class="row-center mt-4">
-      <div class="gallery wakanda-gallery">
-        <div>
-          <img src="./images/red-witch.jpg" alt="The Scarlet Witch" loading="lazy" decoding="async">
-          <div class="comic-box comic-box--maroon comic-box--border-black comic-box--w-30ch">
-       <p class="text">
-        Wanda Maximoff / The Scarlet Witch
-       </p>
-          </div>
-          
-        </div>
-        <div>
-          <img src="./images/wanda.jpg" alt="Wanda Maximoff" loading="lazy" decoding="async">
-        </div>
-
-      </div>
-    </div>
-    <h3 class="sub-heading">Victor Von Doom</h3>
-    <div class="comic-box comic-box--teal comic-box--text-green comic-box--w-70">
-       <p class="text">
-        Ruler of Latveria and the central threat of Avengers: Doomsday, Victor von Doom combines genius-level intellect rivaling Reed Richards and Tony Stark with deep mastery of magic and sorcery. Driven by ambition, control, and ruthless strategy, he poses both a scientific and mystical threat across realities.
-       </p>
-    </div>
-    <div class="row-center">
-      <div class="doom-gallery">
-        <div>
-          <img src="./images/doom.jpg" alt="Doctor Doom in the films" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <img src="./images/comic-doom.jpg" alt="Doctor Doom in the comics" loading="lazy" decoding="async"> 
-        </div>
-      </div>
-    </div>
-
-
-  </div> 
-</div> 
-   </div>
-
-
-  </div> <!-- closes .teams-page -->
+    </div> <!-- closes .teams-page -->
   </main>
 
+  <footer class="next-chapter-cue" id="nextChapterCue" aria-live="polite">
+    <span class="cue-label">Next chapter</span>
+    <span class="cue-target" id="nextChapterTarget">Continue scrolling</span>
+    <div class="cue-track" aria-hidden="true">
+      <div class="cue-fill" id="nextChapterFill"></div>
+    </div>
+  </footer>
+
+  <script src="./scripts/next-n-prev.js"></script>
   <script src="./scripts/page-flip.js"></script>
   <script src="./scripts/halftone.js"></script>
   <script type="module" src="./scripts/menu.js"></script>
