@@ -1226,6 +1226,10 @@ main {
     padding: var(--space-2);
   }
 
+  #intro .doomsday-fill {
+  fill: #219F21;
+}
+
   .countdown,
   .comic-box--floating,
   .spot-left,
