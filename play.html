@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- minimum-scale=1 stops phones from shrinking the whole canvas to fit the screen -->
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, shrink-to-fit=no">
 <title>Canvas</title>
 <link href="./styles/doom.css"  rel=stylesheet>
 <link rel="stylesheet" href="./styles/comic-boxes.css">
@@ -11,13 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 <style>
-  img {
-    border:none
-  }
-  
   html, body {
     margin: 0;
     padding: 0;
+    overscroll-behavior: none;   /* swiping down at the top must not trigger the browser's pull-to-refresh */
   }
 
   /* The scrollable surface. Size is set from the CONFIG in the script below. */
@@ -26,16 +24,33 @@
     background: #fff;
   }
 
-  /* Positioning only, no visual styling. */
+  /* Positioning. The border rule removes the old default black border on every canvas image;
+     the white Polaroid frame below is made with padding instead. */
   #canvas img {
     position: absolute;
     display: block;
     z-index: 1;
+    border: none !important;
+    -webkit-tap-highlight-color: transparent;   /* no grey flash when a phone taps an image */
+    -webkit-touch-callout: none;                /* no "save image" menu on a long press */
+    -webkit-user-drag: none;
+    user-select: none;
   }
 
-  /* Easter eggs sit underneath the regular images. */
+  /* Photos: a Polaroid-style white frame, a soft shadow, and a slight tilt (set per photo
+     in the script). The frame's size comes from FRAME_SIDE / FRAME_BOTTOM in the config. */
+  #canvas img.photo {
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Easter eggs sit underneath the regular images, and get no frame or outline,
+     whatever default styling the photos have (even a border set elsewhere). */
   #canvas img.egg {
     z-index: 0;
+    border: none !important;
+    outline: none !important;
   }
 
   /* Minimap: fixed to the bottom-right corner of the window. */
@@ -47,12 +62,14 @@
     background: #fff;
     border: 2px solid #222;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    transform-origin: 0 0;    /* the script pins the minimap by moving and scaling it from this corner */
   }
 
   #minimap .mini-card {
     position: absolute;
     box-sizing: border-box;
     border: 1px solid #444;
+    pointer-events: none;     /* taps always land on the minimap itself */
   }
 
   /* Lets touch screens drag on the minimap instead of scrolling the page. */
@@ -84,6 +101,36 @@
     display: none;
     pointer-events: none;     /* never blocks clicks underneath */
   }
+
+  /* Default colour inside the toast's bordered box. Change the hex to recolour it. */
+  #toast .toast {
+    background: #f4e6c8;
+  }
+
+  /* "All stones found" pop-up: a dimmed backdrop over the whole window, box in the middle. */
+  #modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;            /* above the toast, the minimap and the images */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Small screens: the toast and modal keep their design proportions but shrink to fit.
+     --ui-zoom is set by the script (it is 1 on desktop). */
+  #toast .toast-container,
+  #modal .modal-container {
+    zoom: var(--ui-zoom, 1);
+  }
+  @media (max-width: 700px) {
+    #toast .toast,
+    #modal .modal-container {
+      width: 490px !important;   /* the design width; --ui-zoom then shrinks it to fit the screen */
+      flex: none;
+    }
+  }
 </style>
 
 </head>
@@ -92,12 +139,19 @@
 <div id="canvas"></div>
 <div id="minimap"></div>
 <div id="toast">
-  <div class="toast" style="width:100%;
-  height:70rem;
+  <div class="toast-container" style="width:100%;
+  height:20rem;
   display: flex;
   position:relative
 
   ">
+    <div class="toast" style="width:35%;
+    border:3px solid black;
+    height:100%;
+    border-radius:1rem;
+    margin:0 auto;
+    position:relative
+    ">
     <div class="bubble" data-tail="left" style="
         --bg:#ffffff;
         --dot:#11312C;
@@ -126,6 +180,22 @@
           Mind Stone found.1 of 6.
         </p>
      </div>
+
+    <div style="position:absolute;
+    top:30%;
+    left:10%
+    ">
+      <img src="./images/miss-minutes-hands-behind.png" 
+      style="width:10rem;
+      transform: scaleX(-1);
+      ">
+    </div>
+
+  </div>
+  </div>
+  
+</div>
+<div id="modal">
 <div class="modal-container" style="width:35%;
       height:20rem;
       display: flex;
@@ -168,7 +238,7 @@
         
         
         ">
-        <p>
+        <p id="modal-text">
           Mind Stone found.1 of 6.
         </p>
           </div>
@@ -183,29 +253,66 @@
             ">
           </div>
 
+          <button id="modal-refresh" type="button" style="position:absolute;
+          bottom:1rem;
+          left:50%;
+          transform:translateX(-50%);
+          cursor:pointer
+          ">Refresh</button>
+
         </div>
         
+</div>
 </div>
 <!-- <script src="./scripts/dropdown.js"></script> -->
  <script src="./scripts/halftone.js"></script>
 <script src="./easter-eggs.js"></script>
 <script>
   // ---- CONFIG ----
-  const CANVAS_WIDTH = 4000;
-  const CANVAS_HEIGHT = 3000;
+  // The sizes in DESIGN are for a desktop-sized screen. On smaller screens every one of them is
+  // scaled down together by SCALE (worked out below), so all the proportions stay the same.
+  const DESIGN = {
+    CANVAS_WIDTH: 4500,
+    CANVAS_HEIGHT: 3400,
+    IMAGE_WIDTH: 300,        // outer width of every photo, white frame included (height follows aspect ratio)
+    FRAME_SIDE: 14,          // white frame on the left, right and top of each photo, in px
+    FRAME_BOTTOM: 50,        // the frame is thicker at the bottom, like a Polaroid
+    MARGIN: 50,              // keep images this far from the canvas edges
+    MIN_GAP: 40,             // minimum space between any two images
+    EGG_MIN_SPACING: 900,    // keep Easter eggs at least this far apart from each other (centre to centre)
+    MINIMAP_WIDTH: 200       // minimap height is derived from the canvas proportions
+  };
 
-  const IMAGE_WIDTH = 300;   // display width of every image (height follows aspect ratio)
-  const MARGIN = 50;         // keep images this far from the canvas edges
-  const MIN_GAP = 40;        // minimum space between any two images
+  const FULL_SIZE_AT = 700;  // a screen whose shorter side is at least this many px gets the full DESIGN sizes
+  const MIN_SCALE = 0.4;     // never scale below this
+  const MAX_TILT = 3;        // each photo is tilted a random amount up to this many degrees, either way
   const SEED = null;         // null = a brand-new layout on every refresh. A number (e.g. 12345) = the same layout every time.
-  const EGG_HIDDEN_MIN = 0.70; // share of an Easter egg tucked behind a photo: at least this much...
-  const EGG_HIDDEN_MAX = 0.80; // ...and at most this much (0.75 hidden = a quarter of the egg shows)
-  const EGG_MIN_SPACING = 900; // keep Easter eggs at least this far apart from each other (centre to centre)
+  const EGG_HIDDEN_DESKTOP = { min: 0.70, max: 0.80 };  // share of an Easter egg tucked behind a photo
+  const EGG_HIDDEN_PHONE   = { min: 0.45, max: 0.55 };  // less hidden on small screens, so a fingertip can find it
+  const EGG_MIN_SCALE = 0.75;  // stones shrink with the screen, but never below this share of their size
   const FALLBACK_RATIO = 0.75; // height/width used if an image fails to load
 
   const TOAST_MS = 2500;     // how long the "stone found" message stays on screen, in milliseconds
 
-  const MINIMAP_WIDTH = 200; // minimap height is derived from the canvas proportions
+  // How much to shrink everything. It is based on the screen's SHORTER side, so turning a phone
+  // sideways does not change the layout.
+  const SCALE = Math.min(1, Math.max(MIN_SCALE, Math.min(window.innerWidth, window.innerHeight) / FULL_SIZE_AT));
+  const SMALL_SCREEN = SCALE < 0.8;
+  const scaled = (n) => Math.round(n * SCALE);
+
+  // The values the rest of the code uses (same names as before, now scaled to the screen).
+  const CANVAS_WIDTH = scaled(DESIGN.CANVAS_WIDTH);
+  const CANVAS_HEIGHT = scaled(DESIGN.CANVAS_HEIGHT);
+  const IMAGE_WIDTH = scaled(DESIGN.IMAGE_WIDTH);
+  const FRAME_SIDE = scaled(DESIGN.FRAME_SIDE);
+  const FRAME_BOTTOM = scaled(DESIGN.FRAME_BOTTOM);
+  const MARGIN = scaled(DESIGN.MARGIN);
+  const MIN_GAP = scaled(DESIGN.MIN_GAP);
+  const EGG_MIN_SPACING = scaled(DESIGN.EGG_MIN_SPACING);
+  const EGG_HIDDEN_MIN = (SMALL_SCREEN ? EGG_HIDDEN_PHONE : EGG_HIDDEN_DESKTOP).min;
+  const EGG_HIDDEN_MAX = (SMALL_SCREEN ? EGG_HIDDEN_PHONE : EGG_HIDDEN_DESKTOP).max;
+
+  const MINIMAP_WIDTH = Math.round(DESIGN.MINIMAP_WIDTH * Math.max(SCALE, 0.65));
   const MINIMAP_SCALE = MINIMAP_WIDTH / CANVAS_WIDTH;
 
   // The seed actually used this load. It is printed in the console (F12), so if you
@@ -215,55 +322,55 @@
 
   // Your images. Just edit the paths.
     const IMAGES = [
-    '../canvas-images/1.jpg',
-    '../canvas-images/2.jpg',
-    '../canvas-images/3.jpg',
-    '../canvas-images/4.jpg',
-    '../canvas-images/5.jpg',
-    '../canvas-images/6.jpg',
-    '../canvas-images/7.jpg',
+    './canvas-images/1.jpg',
+    './canvas-images/2.jpg',
+    './canvas-images/3.jpg',
+    './canvas-images/4.jpg',
+    './canvas-images/5.jpg',
+    './canvas-images/6.jpg',
+    './canvas-images/7.jpg',
   
-    '../canvas-images/9.jpg',
-    '../canvas-images/10.jpg',
-    '../canvas-images/11.jpg',
-    '../canvas-images/12.jpg',
+    './canvas-images/9.jpg',
+    './canvas-images/10.jpg',
+    './canvas-images/11.jpg',
+    './canvas-images/12.jpg',
 
-    '../canvas-images/14.jpg',
-    '../canvas-images/15.jpg',
-    '../canvas-images/16.jpg',
-    '../canvas-images/17.jpg',
-    '../canvas-images/18.jpg',
-    '../canvas-images/19.jpg',
-    '../canvas-images/20.jpg',
-    '../canvas-images/21.jpg',
-    '../canvas-images/22.jpg',
-    '../canvas-images/23.jpg',
-    '../canvas-images/24.jpg',
-    '../canvas-images/25.jpg',
-    '../canvas-images/26.jpg',
-    '../canvas-images/27.jpg',
-    '../canvas-images/28.jpg',
-    '../canvas-images/29.jpg',
-    '../canvas-images/30.jpg',
-    '../canvas-images/31.jpg',
-    '../canvas-images/32.jpg',
-    '../canvas-images/33.jpg',
-    '../canvas-images/34.jpg',
+    './canvas-images/14.jpg',
+    './canvas-images/15.jpg',
+    './canvas-images/16.jpg',
+    './canvas-images/17.jpg',
+    './canvas-images/18.jpg',
+    './canvas-images/19.jpg',
+    './canvas-images/20.jpg',
+    './canvas-images/21.jpg',
+    './canvas-images/22.jpg',
+    './canvas-images/23.jpg',
+    './canvas-images/24.jpg',
+    './canvas-images/25.jpg',
+    './canvas-images/26.jpg',
+    './canvas-images/27.jpg',
+    './canvas-images/28.jpg',
+    './canvas-images/29.jpg',
+    './canvas-images/30.jpg',
+    './canvas-images/31.jpg',
+    './canvas-images/32.jpg',
+    './canvas-images/33.jpg',
+    './canvas-images/34.jpg',
 
-    '../canvas-images/36.jpg',
-    '../canvas-images/37.jpg',
-    '../canvas-images/38.jpg',
-    '../canvas-images/40.jpg',
-    '../canvas-images/41.jpg',
-    '../canvas-images/42.jpg',
-    '../canvas-images/43.jpg',
-    '../canvas-images/44.jpg',
-    '../canvas-images/45.jpg',
-    '../canvas-images/46.jpg',
-    '../canvas-images/47.jpg',
-    '../canvas-images/48.jpg',
-    '../canvas-images/49.jpg',
-    '../canvas-images/50.jpg',
+    './canvas-images/36.jpg',
+    './canvas-images/37.jpg',
+    './canvas-images/38.jpg',
+    './canvas-images/40.jpg',
+    './canvas-images/41.jpg',
+    './canvas-images/42.jpg',
+    './canvas-images/43.jpg',
+    './canvas-images/44.jpg',
+    './canvas-images/45.jpg',
+    './canvas-images/46.jpg',
+    './canvas-images/47.jpg',
+    './canvas-images/48.jpg',
+    './canvas-images/49.jpg',
+    './canvas-images/50.jpg',
     
 
   ];
@@ -325,15 +432,31 @@
     return Math.hypot((a.x + a.w / 2) - (b.x + b.w / 2), (a.y + a.h / 2) - (b.y + b.h / 2));
   }
 
-  // Share (0 to 1) of a w x h box at (x, y) that is covered by photos.
+  // True if the point (px, py) lies inside photo p, allowing for the photo's tilt.
+  function insidePhoto(px, py, p) {
+    const a = (p.angle || 0) * Math.PI / 180;
+    const dx = px - (p.x + p.w / 2), dy = py - (p.y + p.h / 2);
+    // Turn the point back by the photo's tilt, then it is a plain rectangle test.
+    const rx = dx * Math.cos(a) + dy * Math.sin(a);
+    const ry = -dx * Math.sin(a) + dy * Math.cos(a);
+    return Math.abs(rx) <= p.w / 2 && Math.abs(ry) <= p.h / 2;
+  }
+
+  // Share (0 to 1) of a w x h box at (x, y) that is covered by photos. It samples a grid of
+  // points, so tilted photos are measured as they really look.
   function hiddenShare(x, y, w, h, photos) {
-    let area = 0;
-    photos.forEach((p) => {
-      const ox = Math.min(x + w, p.x + p.w) - Math.max(x, p.x);
-      const oy = Math.min(y + h, p.y + p.h) - Math.max(y, p.y);
-      if (ox > 0 && oy > 0) area += ox * oy;
-    });
-    return area / (w * h);
+    const near = photos.filter((p) =>
+      x < p.x + p.w + 20 && x + w > p.x - 20 && y < p.y + p.h + 20 && y + h > p.y - 20);
+    if (near.length === 0) return 0;
+    const N = 12;
+    let covered = 0;
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        const px = x + (i + 0.5) / N * w, py = y + (j + 0.5) / N * h;
+        if (near.some((p) => insidePhoto(px, py, p))) covered++;
+      }
+    }
+    return covered / (N * N);
   }
 
   // One random candidate for an egg's VISIBLE area (vw x vh, the artwork without its
@@ -395,19 +518,22 @@
   // Photos first, then the eggs tucked around them. Photos never overlap each other.
   function placeAll(items, eggItems) {
     const rand = mulberry32(ACTIVE_SEED);
+    const tiltRand = mulberry32((ACTIVE_SEED ^ 0x9E3779B9) >>> 0);   // separate stream, so tilts never move the layout
     const placed = [];
     const eggs = [];
 
     items.forEach((item) => {
       const w = IMAGE_WIDTH;
-      const h = Math.round(w * item.ratio);
+      // Outer height = the picture (scaled to fit inside the frame) + the frame's top and bottom.
+      const h = Math.round((w - 2 * FRAME_SIDE) * item.ratio) + FRAME_SIDE + FRAME_BOTTOM;
       const spot = findSpot(w, h, MARGIN, rand, placed);
       if (!spot) {
         // Never draw on top of another photo: skip it and say so.
         console.warn('No room for ' + item.src + ' - skipped. Make the canvas bigger or IMAGE_WIDTH smaller.');
         return;
       }
-      placed.push({ src: item.src, x: spot.x, y: spot.y, w, h });
+      const angle = Math.round((tiltRand() * 2 - 1) * MAX_TILT * 10) / 10;   // e.g. -1.7 degrees
+      placed.push({ src: item.src, x: spot.x, y: spot.y, w, h, angle });
     });
 
     eggItems.forEach((item) => {
@@ -428,6 +554,10 @@
       img.style.top = p.y + 'px';
       img.style.width = p.w + 'px';
       img.style.height = p.h + 'px';
+      if (className === 'photo') {
+        img.style.padding = FRAME_SIDE + 'px ' + FRAME_SIDE + 'px ' + FRAME_BOTTOM + 'px';   // the white frame
+        img.style.transform = 'rotate(' + p.angle + 'deg)';                                   // the slight tilt
+      }
       canvas.appendChild(img);
       return img;
     });
@@ -454,6 +584,40 @@
   }
 
   // ---- STEP 4 + 5: Viewport tracking and in-view highlighting ----
+  // What the player actually sees. On phones this is the "visual viewport", which changes when
+  // they pinch-zoom or the browser's toolbar slides away; on desktop it matches the window.
+  function visibleArea() {
+    const vv = window.visualViewport;
+    if (vv) return { left: vv.pageLeft, top: vv.pageTop, width: vv.width, height: vv.height };
+    const view = document.documentElement;
+    return { left: window.scrollX, top: window.scrollY, width: view.clientWidth, height: view.clientHeight };
+  }
+
+  // Keep the minimap in the bottom-right corner of what the player sees, even while they
+  // pinch-zoom or the toolbar slides in and out (plain position:fixed drifts in those cases).
+  function pinMinimap() {
+    const vv = window.visualViewport;
+    if (!vv) return;                       // old browser: the CSS position (bottom-right) is used
+    const minimap = document.getElementById('minimap');
+    minimap.style.left = '0';
+    minimap.style.top = '0';
+    minimap.style.right = 'auto';
+    minimap.style.bottom = 'auto';
+    const GAP = 16;                        // distance from the screen's edges, in screen pixels
+
+    function place() {
+      const k = 1 / vv.scale;              // cancels the zoom, so it keeps the same size on screen
+      const x = vv.offsetLeft + vv.width - (minimap.offsetWidth + GAP) * k;
+      const y = vv.offsetTop + vv.height - (minimap.offsetHeight + GAP) * k;
+      minimap.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + k + ')';
+    }
+
+    vv.addEventListener('resize', place);
+    vv.addEventListener('scroll', place);
+    window.addEventListener('scroll', place, { passive: true });
+    place();
+  }
+
   function trackViewport(minis) {
     const minimap = document.getElementById('minimap');
     const box = document.createElement('div');
@@ -461,38 +625,42 @@
     minimap.appendChild(box);
 
     function update() {
-      const view = document.documentElement;
-      box.style.left = (window.scrollX * MINIMAP_SCALE) + 'px';
-      box.style.top = (window.scrollY * MINIMAP_SCALE) + 'px';
-      box.style.width = (view.clientWidth * MINIMAP_SCALE) + 'px';
-      box.style.height = (view.clientHeight * MINIMAP_SCALE) + 'px';
+      const a = visibleArea();
+      box.style.left = (a.left * MINIMAP_SCALE) + 'px';
+      box.style.top = (a.top * MINIMAP_SCALE) + 'px';
+      box.style.width = (a.width * MINIMAP_SCALE) + 'px';
+      box.style.height = (a.height * MINIMAP_SCALE) + 'px';
 
       // Step 5: grey-fill every image that overlaps the visible area.
-      const left = window.scrollX, top = window.scrollY;
-      const right = left + view.clientWidth, bottom = top + view.clientHeight;
+      const right = a.left + a.width, bottom = a.top + a.height;
       minis.forEach(({ el, p }) => {
-        const visible = p.x < right && p.x + p.w > left && p.y < bottom && p.y + p.h > top;
+        const visible = p.x < right && p.x + p.w > a.left && p.y < bottom && p.y + p.h > a.top;
         el.classList.toggle('in-view', visible);
       });
     }
 
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', update);
+      window.visualViewport.addEventListener('scroll', update);
+    }
     update();
   }
 
-  // ---- STEP 6: Minimap navigation (click or drag to jump) ----
+  // ---- STEP 6: Minimap navigation (click, tap or drag to jump) ----
   function enableMinimapNavigation() {
     const minimap = document.getElementById('minimap');
     let dragging = false;
 
-    // Centre the screen on the spot that was clicked in the minimap.
+    // Centre the screen on the spot that was touched in the minimap. offsetX / offsetY are
+    // measured inside the minimap itself, so they stay correct even when it is scaled to
+    // cancel a pinch-zoom.
     function jumpTo(e) {
-      const rect = minimap.getBoundingClientRect();
-      const view = document.documentElement;
-      const x = (e.clientX - rect.left - minimap.clientLeft) / MINIMAP_SCALE;
-      const y = (e.clientY - rect.top - minimap.clientTop) / MINIMAP_SCALE;
-      window.scrollTo(x - view.clientWidth / 2, y - view.clientHeight / 2);
+      const a = visibleArea();
+      const x = e.offsetX / MINIMAP_SCALE;
+      const y = e.offsetY / MINIMAP_SCALE;
+      window.scrollTo(x - a.width / 2, y - a.height / 2);
     }
 
     minimap.addEventListener('pointerdown', (e) => {
@@ -512,7 +680,7 @@
   const foundEggs = new Set();   // which stones have been clicked so far
 
   function eggName(src) {
-    return src.split('/').pop().replace(/\.[^.]+$/, '');   // '../canvas-images/mind.png' -> 'mind'
+    return src.split('/').pop().replace(/\.[^.]+$/, '');   // './canvas-images/mind.png' -> 'mind'
   }
 
   // Record that a stone was found. Each stone counts once. Returns true if it was a new find.
@@ -536,6 +704,32 @@
     toastTimer = setTimeout(() => { toast.style.display = 'none'; }, TOAST_MS);
   }
 
+  function hideToast() {
+    clearTimeout(toastTimer);
+    document.getElementById('toast').style.display = 'none';
+  }
+
+  // ---- STEP 9: "All stones found" modal ----
+  function showModal(message) {
+    document.getElementById('modal-text').textContent = message;
+    document.getElementById('modal').style.display = 'flex';
+    document.documentElement.style.overflow = 'hidden';   // freeze the canvas behind it
+  }
+
+  function hideModal() {
+    document.getElementById('modal').style.display = 'none';
+    document.documentElement.style.overflow = '';
+  }
+
+  function enableModal() {
+    const modal = document.getElementById('modal');
+    // Refresh = new random layout, new hunt.
+    document.getElementById('modal-refresh').addEventListener('click', () => location.reload());
+    // Close by clicking the dimmed area outside the box, or by pressing Escape.
+    modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
+  }
+
   function enableEggClicks(imgs, eggs) {
     imgs.forEach((img, i) => {
       const egg = eggs[i];
@@ -550,22 +744,38 @@
         img.remove();   // a found stone disappears from the page
         const name = eggName(egg.src);
         const label = name.charAt(0).toUpperCase() + name.slice(1);   // 'mind' -> 'Mind'
-        showToast(`${label} Stone found. ${foundEggs.size} of ${eggs.length}.`);
+        if (foundEggs.size === eggs.length) {
+          // The last stone: show the modal instead of a toast.
+          hideToast();
+          showModal(`All ${eggs.length} stones found.`);
+        } else {
+          showToast(`${label} Stone found. ${foundEggs.size} of ${eggs.length}.`);
+        }
       });
     });
   }
+
+  // Shrink the toast and modal on narrow screens (their design is about 490px wide).
+  function fitOverlays() {
+    const zoom = Math.min(1, (window.innerWidth - 24) / 490);
+    document.documentElement.style.setProperty('--ui-zoom', zoom);
+  }
+  window.addEventListener('resize', fitOverlays);
+  fitOverlays();
 
   // ---- Run ----
   Promise.all([
     Promise.all(IMAGES.map(loadImage)),
     Promise.all(EASTER_EGGS.map((e) => loadImage(e.src)))
   ]).then(([items, eggInfo]) => {
-    const eggItems = EASTER_EGGS.map((e, i) => ({ src: e.src, w: e.w, visible: e.visible, ratio: eggInfo[i].ratio }));
+    const eggItems = EASTER_EGGS.map((e, i) => ({ src: e.src, w: Math.round(e.w * Math.max(SCALE, EGG_MIN_SCALE)), visible: e.visible, ratio: eggInfo[i].ratio }));
     const { placed, eggs } = placeAll(items, eggItems);
     const eggImgs = renderImages(eggs, 'egg');   // drawn first, and kept out of the minimap
     enableEggClicks(eggImgs, eggs);
-    renderImages(placed);
+    enableModal();
+    renderImages(placed, 'photo');
     const minis = renderMinimap(placed);
+    pinMinimap();
     trackViewport(minis);
     enableMinimapNavigation();
   });
