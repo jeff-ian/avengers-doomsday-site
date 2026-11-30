@@ -1350,3 +1350,199 @@ main {
 .comic-box--text-light .hl {
   color:#6fdc6f; /* light highlight on dark boxes */
 }
+
+
+/* ============================================================
+   Phone round 2 (up to 768px): more room for content
+   ============================================================ */
+@media (max-width: 768px) {
+  :root:has(.skip-link) {
+    /* smaller, fluid text */
+    --fs-body: clamp(0.8rem, 3.3vw, 0.92rem);
+    --fs-small: clamp(0.7rem, 2.9vw, 0.8rem);
+    --fs-h4: clamp(0.95rem, 4vw, 1.1rem);
+    --fs-h3: clamp(1.05rem, 4.8vw, 1.3rem);
+    --fs-h2: clamp(1.25rem, 6vw, 1.7rem);
+    --fs-h1: clamp(1.5rem, 7.5vw, 2.3rem);
+    /* thinner borders that scale with the screen */
+    --bw: clamp(1.5px, 0.55vw, 3px);
+    --side: 0.5rem;
+  }
+
+  /* the page uses the whole width: no margin outside the black frame */
+  body:has(.skip-link) {
+    margin: 0;
+    border-width: var(--bw);
+  }
+
+  /* side padding of the sections */
+  .body > div,
+  .trailer-page,
+  .steve,
+  .viewport,
+  .x-men-hero .text,
+  .fantastic-4-hero .text,
+  .fantastic-4,
+  .timeline-n-multiverse,
+  .loki,
+  .intro-page,
+  .cinema-n-watchparty {
+    margin-inline: 0;
+    padding-inline: var(--side);
+  }
+  .header { padding-inline: var(--side); }
+
+  /* text */
+  body .text,
+  body .description,
+  body .bold-text,
+  body .comic-box,
+  body .comic-box p,
+  body:has(.skip-link) .bubble p {
+    font-size: var(--fs-body);
+    line-height: 1.45;
+  }
+  .caption { font-size: var(--fs-small); }
+
+  /* text boxes: full width, little padding, thin border */
+  body .comic-box {
+    --box-width: 100%;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.6em 0.7em;
+    margin-bottom: var(--space-2);
+    border-width: var(--bw);
+    border-radius: 8px;
+  }
+
+  /* speech bubbles: full width, thinner outline, less padding */
+  body .bubble--note {
+    --width: 100%;
+    --border-width: var(--bw);
+    --pad-x: 0.8em;
+    --pad-y: 0.6em;
+    --margin: 0 0 1.2em;
+    --tail: 18px;
+  }
+
+  /* picture borders */
+  body .panel-img,
+  body .ratio-img,
+  body .video,
+  body:has(.skip-link) img:not(.ms-mins) {
+    border-width: var(--bw);
+  }
+
+  /* trailer: the video is always the full width */
+  .trailer-page .video { width: 100%; }
+  .trailer-content {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .trailer-content > div { width: 100%; }
+
+  /* team picture: full width, below the text */
+  .team-img-container { width: 100%; }
+  .team-img-grid img { width: 100%; height: auto; }
+
+  /* wide pictures: full width with the original 5:4 shape */
+  body .ratio-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+
+  /* all other stacked pictures: stretched to the full width */
+  body .teams-page img:not(.ms-mins),
+  body .patrick-stewart-page img,
+  body .flex img:not(.ms-mins):not(.ratio-img),
+  body .theatres-img,
+  body .professor-x-img,
+  body .watchparty-img-container img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin-inline: 0;
+  }
+}
+
+/* ============================================================
+   Team tabs (intro of the trailer section)
+   ============================================================ */
+.team-hint {
+  font-size: var(--fs-small);
+  text-align: center;
+  margin-bottom: var(--space-1);
+}
+.team-hint .on-touch { display: none; }
+@media (hover: none), (max-width: 768px) {
+  .team-hint .on-hover { display: none; }
+  .team-hint .on-touch { display: inline; }
+}
+
+/* the tab row is only needed where the layout is stacked */
+.team-tabs { display: none; }
+@media (max-width: 768px) {
+  .team-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: var(--space-1);
+  }
+  .team-tab {
+    font-family: 'Anime', sans-serif;
+    font-size: var(--fs-small);
+    color: var(--ink);
+    background: var(--white);
+    border: var(--bw, 2px) solid var(--ink);
+    border-radius: 999px;
+    padding: 0.35em 0.8em;
+    cursor: pointer;
+  }
+  .team-tab[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .team-tab:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+  }
+}
+.hl.is-active { text-decoration: underline; text-underline-offset: 3px; }
+
+.team-picker { align-self: start; }
+@media (max-width: 768px) { .team-picker { align-self: stretch; width: 100%; } }
+
+@media (max-width: 768px) {
+  .intro-page > div { border-width: var(--bw); }
+  .intro-page > .rel,
+  .intro-page > .rel:first-child { padding: var(--side); }
+}
+
+@media (max-width: 768px) {
+  /* picture holders never stay narrower than the screen */
+  body [class*="image-container"],
+  body [class*="img-container"] {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-page { padding-inline: 0; }
+}
+
+/* Doomsday reason: when stacked, Miss Minutes sits centred right under the bubble's arrow */
+@media (max-width: 1115px) {
+  .doom-reason-el > .rel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .doom-reason-el .spot-mid { margin-inline: auto; }
+}

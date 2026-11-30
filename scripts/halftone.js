@@ -67,7 +67,9 @@ function drawBubble(el) {
   const dot = v("--dot", "#11312C");
   const hcol = v("--halftone", "#11312C");
   const border = v("--border", "#11312C");
-  const variant = el.dataset.tail || "left";
+  // When the page is stacked (tablet and phone) Miss Minutes sits directly below the bubble, so the tail points straight down at her (bubbles opt in with data-tail-stacked).
+  const stacked = window.matchMedia("(max-width: 1115px)").matches;
+  const variant = stacked && el.dataset.tailStacked ? el.dataset.tailStacked : (el.dataset.tail || "left");
 
   const bodyH = h - tail;
   const tb = Math.min(28, w / 4);                 // tail base width

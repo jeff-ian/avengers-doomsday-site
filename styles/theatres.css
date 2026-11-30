@@ -67,3 +67,6 @@ img {
 .watch-party-grid {
   display:grid;
 }
+@media (max-width: 768px) {
+  .cinema-n-watchparty { padding: var(--space-4) var(--side, 0.5rem) 0; }
+}

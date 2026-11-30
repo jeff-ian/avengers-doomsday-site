@@ -39,17 +39,23 @@ document.querySelectorAll('.video[data-id]').forEach(box => {
 });
 
 
-// Team names in the intro text reveal their team picture on hover, keyboard focus or tap.
-const teamHl = document.querySelectorAll('.hl[data-team-hl]');
+// Team picker: tabs (phone), highlighted names in the text (hover / focus / tap) and the picture all stay in sync.
+// Avengers is shown first, so the picture area is never empty.
+const teamNames = document.querySelectorAll('.hl[data-team-hl]');
+const teamTabs = document.querySelectorAll('.team-tab');
 const teamGrids = document.querySelectorAll('.team-img-grid');
 
-teamHl.forEach((team) => {
-  team.tabIndex = 0;
-  const show = () => {
-    const teamId = team.dataset.teamHl;
-    teamGrids.forEach((grid) => {
-      grid.classList.toggle('visible', grid.dataset.teamImg === teamId);
-    });
-  };
-  ['mouseenter', 'focus', 'click'].forEach((type) => team.addEventListener(type, show));
+function showTeam(teamId) {
+  teamGrids.forEach((grid) => grid.classList.toggle('visible', grid.dataset.teamImg === teamId));
+  teamTabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.teamTab === teamId)));
+  teamNames.forEach((name) => name.classList.toggle('is-active', name.dataset.teamHl === teamId));
+}
+
+teamNames.forEach((name) => {
+  name.tabIndex = 0;
+  ['mouseenter', 'focus', 'click'].forEach((type) =>
+    name.addEventListener(type, () => showTeam(name.dataset.teamHl)));
 });
+teamTabs.forEach((tab) => tab.addEventListener('click', () => showTeam(tab.dataset.teamTab)));
+
+if (teamGrids.length) showTeam('1');
