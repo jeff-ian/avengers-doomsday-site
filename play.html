@@ -24,6 +24,102 @@
     background: #fff;
   }
 
+  /* ---- Christmas background (delete this block to go back to plain white) ---- */
+  #canvas {
+    background-color: #d6e4d0;                          /* soft sage green */
+    background-image: url('./images/christmas-pattern.svg');
+    background-repeat: repeat;
+    background-size: 400px;                             /* the script rescales this on small screens */
+  }
+
+  /* ---- Gift-tag instructions (delete this block and the <aside id="hint"> in the body to remove) ---- */
+  #hint {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 900;                  /* above the photos, below the minimap, the menu, the toast and the modal */
+    width: min(11rem, calc(100vw - 2rem));
+    transform-origin: 0 0;         /* the script pins it to the top-left of the visible screen */
+    transition: opacity 0.3s;
+    cursor: pointer;
+    font-family: 'Anime', sans-serif;
+    color: #11312C;
+  }
+  #hint.gone { opacity: 0; pointer-events: none; }
+
+  /* The twine: candy-cane stripes, running from the top of the screen down to the tag's hole. */
+  #hint .hint-string {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 1;                    /* in front of the tag, so it looks tied through the hole */
+    width: 3px;
+    height: 4.1rem;                /* down to the centre of the hole */
+    margin-left: -1.5px;
+    background: repeating-linear-gradient(180deg, #cf0000 0 4px, #f3e9cf 4px 8px);
+  }
+
+  #hint .hint-tag {
+    position: relative;
+    margin-top: 3.2rem;            /* the tag hangs just under the header */
+    padding: 1.5rem 0.7rem 0.55rem;
+    background: #f3e9cf;
+    border: 3px solid #11312C;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    transform-origin: 50% 0.9rem;  /* it swings from the hole */
+    animation: tag-sway 4.5s ease-in-out infinite alternate;
+  }
+  /* The punched hole, with the twine going through it. */
+  #hint .hint-tag::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-left: -0.45rem;
+    border: 2px solid #11312C;
+    border-radius: 50%;
+    background: #d6e4d0;
+  }
+  @keyframes tag-sway {
+    from { transform: rotate(-3deg); }
+    to   { transform: rotate(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #hint .hint-tag { animation: none; transform: rotate(-2deg); }
+  }
+
+  #hint .hint-from {
+    margin: 0 0 0.4rem;
+    font-size: 0.66rem;
+    white-space: nowrap;
+    text-transform: uppercase;
+    border-bottom: 2px dashed rgba(17, 49, 44, 0.45);
+    padding-bottom: 0.3rem;
+  }
+  #hint .hint-text { margin: 0; font-size: 0.85rem; line-height: 1.25; }
+  #hint .hint-text strong { color: #0d750d; }
+  #hint .hint-close {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.3rem;
+    padding: 0.25rem 0.4rem;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #11312C;
+    cursor: pointer;
+  }
+  #hint .hint-foot {
+    margin: 0.4rem 0 0;
+    font-size: 0.62rem;
+    text-align: right;
+    opacity: 0.6;
+  }
+
   /* Positioning. The border rule removes the old default black border on every canvas image;
      the white Polaroid frame below is made with padding instead. */
   #canvas img {
@@ -105,6 +201,7 @@
   /* Default colour inside the toast's bordered box. Change the hex to recolour it. */
   #toast .toast {
     background: #f4e6c8;
+    opacity: 75%;
   }
 
   /* "All stones found" pop-up: a dimmed backdrop over the whole window, box in the middle. */
@@ -159,6 +256,15 @@
 
 <div id="canvas"></div>
 <div id="minimap"></div>
+<aside id="hint" aria-label="How to play">
+  <div class="hint-string"></div>
+  <div class="hint-tag">
+    <button class="hint-close" type="button" aria-label="Close the instructions">&#10005;</button>
+    <p class="hint-from">To: you &middot; From: Doom</p>
+    <p class="hint-text">I have hidden the <strong>six Infinity Stones</strong> behind these photos. Tap one to claim it, and find all six.</p>
+    <p class="hint-foot">tap to close</p>
+  </div>
+</aside>
 <div id="toast">
   <div class="toast-container" style="width:100%;
   height:20rem;
@@ -302,7 +408,8 @@
     MARGIN: 50,              // keep images this far from the canvas edges
     MIN_GAP: 40,             // minimum space between any two images
     EGG_MIN_SPACING: 900,    // keep Easter eggs at least this far apart from each other (centre to centre)
-    MINIMAP_WIDTH: 200       // minimap height is derived from the canvas proportions
+    MINIMAP_WIDTH: 200,      // minimap height is derived from the canvas proportions
+    PATTERN_TILE: 400        // size of one tile of the Christmas background pattern
   };
 
   const FULL_SIZE_AT = 700;  // a screen whose shorter side is at least this many px gets the full DESIGN sizes
@@ -401,6 +508,7 @@
   const canvas = document.getElementById('canvas');
   canvas.style.width = CANVAS_WIDTH + 'px';
   canvas.style.height = CANVAS_HEIGHT + 'px';
+  canvas.style.backgroundSize = scaled(DESIGN.PATTERN_TILE) + 'px';   // the pattern shrinks with everything else on phones
 
   // ---- Seeded random (repeatable, not different on every refresh) ----
   function mulberry32(seed) {
@@ -728,6 +836,29 @@
     window.addEventListener('scroll', place, { passive: true });
     place();
   });
+
+  // ---- Gift-tag instructions: pinned to the top-left of the visible screen, tap to dismiss ----
+  (function setupHint() {
+    const hint = document.getElementById('hint');
+    if (!hint) return;
+    const vv = window.visualViewport;
+    if (vv) {
+      hint.style.left = '0';
+      hint.style.top = '0';
+      const place = () => {
+        const k = 1 / vv.scale;              // cancels pinch-zoom so the tag keeps its size on screen
+        hint.style.transform = 'translate(' + (vv.offsetLeft + 16 * k) + 'px, ' + vv.offsetTop + 'px) scale(' + k + ')';
+      };
+      vv.addEventListener('resize', place);
+      vv.addEventListener('scroll', place);
+      window.addEventListener('scroll', place, { passive: true });
+      place();
+    }
+    hint.addEventListener('click', () => {
+      hint.classList.add('gone');
+      setTimeout(() => { hint.style.display = 'none'; }, 350);   // after the fade
+    });
+  })();
 
   // ---- STEP 8: Easter egg clicks ----
   const foundEggs = new Set();   // which stones have been clicked so far

@@ -1120,6 +1120,11 @@ section {
     text-align: center;
   }
 
+  .contents-btn {
+    /* General UI / body text capped at 1.2rem */
+  font-size: clamp(0.95rem, 1rem + 0.25vw, 1.2rem);
+  }
+
 }
 
 

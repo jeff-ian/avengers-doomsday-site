@@ -2,8 +2,15 @@
   const NEXT_PAGE = document.querySelector('meta[name="next-page"]')?.content?.trim() || '';
   const PREV_PAGE = document.querySelector('meta[name="prev-page"]')?.content?.trim() || '';
 
-  const NEXT_SCROLL_NEEDED = 180; // px of extra scroll/pull past the bottom to go forward
-  const PREV_SCROLL_NEEDED = 180; // px of extra scroll/pull past the top to go back
+  // Desktop wheel scroll distance (keep as-is if you like how desktop feels)
+  const DESKTOP_NEXT_SCROLL_NEEDED = 180;
+  const DESKTOP_PREV_SCROLL_NEEDED = 180;
+
+  // Mobile touch scroll/pull distance (tweak these two for phones)
+  const MOBILE_NEXT_SCROLL_NEEDED = 60;
+  const MOBILE_PREV_SCROLL_NEEDED = 60;
+
+  const PHONE_BREAKPOINT_PX = 768;
   const EDGE_TOLERANCE = 6;
   const ARRIVAL_GUARD_MS = 700;
 
@@ -17,6 +24,18 @@
   let touchStartY = null;
   let lastTouchY = null;
   let ticking = false;
+
+  function isMobileViewport() {
+    return window.matchMedia(`(max-width: ${PHONE_BREAKPOINT_PX}px)`).matches;
+  }
+
+  function getNextThreshold() {
+    return isMobileViewport() ? MOBILE_NEXT_SCROLL_NEEDED : DESKTOP_NEXT_SCROLL_NEEDED;
+  }
+
+  function getPrevThreshold() {
+    return isMobileViewport() ? MOBILE_PREV_SCROLL_NEEDED : DESKTOP_PREV_SCROLL_NEEDED;
+  }
 
   function getScrollTop() {
     return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -91,11 +110,13 @@
     if (navigating) return;
 
     const scrollTop = getScrollTop();
+    const nextNeeded = getNextThreshold();
+    const prevNeeded = getPrevThreshold();
 
     if (NEXT_PAGE && atBottom(scrollTop) && performance.now() >= forwardReadyAt && userHasScrolledDown) {
       if (e.deltaY > 0) {
         extraDownScroll += e.deltaY;
-        if (extraDownScroll >= NEXT_SCROLL_NEEDED) {
+        if (extraDownScroll >= nextNeeded) {
           goTo(NEXT_PAGE, { startAt: 'top' });
         }
       } else if (e.deltaY < 0) {
@@ -108,7 +129,7 @@
     if (PREV_PAGE && atTop(scrollTop)) {
       if (e.deltaY < 0) {
         extraUpScroll += Math.abs(e.deltaY);
-        if (extraUpScroll >= PREV_SCROLL_NEEDED) {
+        if (extraUpScroll >= prevNeeded) {
           goTo(PREV_PAGE, { startAt: 'bottom' });
         }
       } else if (e.deltaY > 0) {
@@ -119,7 +140,7 @@
     }
   }, { passive: true });
 
-  // Touch drag at the edges
+  // Touch drag at the edges (mobile)
   window.addEventListener('touchstart', (e) => {
     if (e.touches.length === 1) {
       touchStartY = e.touches[0].clientY;
@@ -131,17 +152,19 @@
     if (navigating || lastTouchY === null || e.touches.length !== 1) return;
 
     const currentY = e.touches[0].clientY;
-    const fingerDelta = currentY - lastTouchY; // positive = finger moving down (scrolling up), negative = finger moving up (scrolling down)
+    const fingerDelta = currentY - lastTouchY;
     lastTouchY = currentY;
 
     const scrollTop = getScrollTop();
+    const nextNeeded = getNextThreshold();
+    const prevNeeded = getPrevThreshold();
 
     if (fingerDelta < 0) {
       userHasScrolledDown = true;
       extraUpScroll = 0;
       if (NEXT_PAGE && atBottom(scrollTop) && performance.now() >= forwardReadyAt && userHasScrolledDown) {
         extraDownScroll += Math.abs(fingerDelta);
-        if (extraDownScroll >= NEXT_SCROLL_NEEDED) {
+        if (extraDownScroll >= nextNeeded) {
           goTo(NEXT_PAGE, { startAt: 'top' });
         }
       }
@@ -149,7 +172,7 @@
       extraDownScroll = 0;
       if (PREV_PAGE && atTop(scrollTop)) {
         extraUpScroll += fingerDelta;
-        if (extraUpScroll >= PREV_SCROLL_NEEDED) {
+        if (extraUpScroll >= prevNeeded) {
           goTo(PREV_PAGE, { startAt: 'bottom' });
         }
       }
