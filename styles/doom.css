@@ -978,6 +978,106 @@ section {
 
 }
 
+/* 2. CSS: paste at the bottom of styles/doom.css
+
+css
+ ============================================================
+   "How it all ties back to Doom" block (the .ties section in index.html)
+   Each frame ties an image and its text together inside one border.
+   ============================================================  */
+
+
+.ties {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ties-section {
+  width: 100%;
+  margin-bottom: var(--space-6);
+}
+
+/* Two frames side by side, each keeping its own height. */
+.ties-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+/* The frame: one border and one set of corners around the image and its text. */
+.ties-frame {
+  margin: 0;
+  border: var(--bw, 3px) solid black;   /* --bw gets thinner on phones */
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.ties-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+/* The text box becomes part of the frame: no border of its own, a rule against the image. */
+.ties-frame .comic-box {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.ties-frame > .comic-box:first-child { border-bottom: var(--bw, 3px) solid black; }
+.ties-frame > .comic-box:last-child  { border-top: var(--bw, 3px) solid black; }
+
+/* One frame on its own, centred under the pair, exactly as wide as one column of the pair. */
+.ties-frame--single {
+  width: calc((min(100%, 64rem) - var(--space-4)) / 2);
+  margin: var(--space-4) auto 0;
+}
+
+/* Long copy is left-aligned; captions stay centred. */
+.ties-frame--left .text,
+.ties-list { text-align: left; }
+
+.ties-list {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: var(--fs-body);
+  line-height: 1.5rem;
+}
+.ties-list,
+.ties-list li {
+  color: var(--box-text, #11312C);      /* the site colours list items for dark pages */
+  cursor: default;
+}
+
+/* Phones (up to 768px): the frames stack. */
+@media (max-width: 768px) {
+  .ties-pair {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+    gap: var(--space-3);
+  }
+  .ties-section { margin-bottom: var(--space-5); }
+  .ties-frame--single {
+    width: 100%;
+    max-width: 34rem;
+    margin-top: var(--space-3);
+  }
+}
+
+
 
 
 

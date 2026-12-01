@@ -5,180 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="About the creator of the Comic Doom fan site.">
   <title>Creator | Comic Doom</title>
+  <link rel="stylesheet" href="styles/creator.css">
   <link href="./styles/doom.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="./styles/creator.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      font-family: 'roboto',sans-serif;
-    }
-    
-    img {
-      border:none
-    }
-    .creator-page {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 5.5rem 1.75rem 3rem;
-      line-height: 1.65;
-    }
-
-    /* Top Project Hero Row */
-    .project-hero {
-      display: grid;
-      grid-template-columns: minmax(210px, 1fr) auto minmax(280px, 1.35fr);
-      align-items: center;
-      gap: 2rem;
-      margin-bottom: 4rem;
-    }
-
-    .project-title {
-      font-size: clamp(2.25rem, 4.5vw, 3.35rem);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .mascot-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .mascot-img {
-      width: clamp(96px, 12vw, 138px);
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .project-copy p {
-      font-size: 0.96rem;
-      margin: 0 0 1rem;
-      max-width: 52ch;
-    }
-
-    .project-copy p:last-child {
-      margin-bottom: 0;
-    }
-
-    .feedback-link {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-weight: 500;
-      transition: opacity 0.2s ease;
-    }
-
-    .feedback-link:hover {
-      opacity: 0.65;
-    }
-
-    /* Bio & Skills Sections */
-    .creator-section {
-      margin-bottom: 3.25rem;
-    }
-
-    .creator-heading {
-      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-      font-weight: 500;
-      margin: 0 0 1.25rem;
-      letter-spacing: -0.015em;
-    }
-
-    .creator-section p {
-      margin: 0 0 1.15rem;
-      font-size: 0.98rem;
-      max-width: 78ch;
-    }
-
-    .skills-subheading {
-      font-size: 1.05rem;
-      font-weight: 500;
-      margin: 0 0 1rem;
-    }
-
-    .skills-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem 2.5rem;
-      font-size: 0.98rem;
-    }
-
-    .skill-group strong {
-      font-weight: 600;
-    }
-
-    /* Footer Contact Bar */
-    .creator-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 4.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(128, 128, 128, 0.25);
-      font-size: 0.95rem;
-    }
-
-    .creator-footer a {
-      color: inherit;
-      text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .creator-footer a:hover {
-      opacity: 0.6;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* Tablet & Mobile Adaptation */
-    @media (max-width: 768px) {
-      .creator-page {
-        padding-top: 4.5rem;
-      }
-
-      .project-hero {
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-          "title mascot"
-          "copy copy";
-        gap: 1.25rem 1.5rem;
-        margin-bottom: 3rem;
-      }
-
-      .project-title {
-        grid-area: title;
-      }
-
-      .mascot-wrap {
-        grid-area: mascot;
-        justify-content: flex-end;
-      }
-
-      .mascot-img {
-        width: clamp(78px, 20vw, 108px);
-      }
-
-      .project-copy {
-        grid-area: copy;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .skills-row {
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="creator">
+  <a class="cr-skip" href="#about">Skip to content</a>
   <noscript>
     <nav class="noscript-nav" aria-label="Site menu">
       <a href="index.html">Primer</a>
@@ -190,61 +25,49 @@
     </nav>
   </noscript>
 
-  <main id="main" class="creator-page">
-    <!-- Top Section: Project Title + Waving Miss Minutes + Intro & Feedback -->
-    <section class="project-hero" aria-labelledby="project-heading">
-      <h1 id="project-heading" class="project-title">About the<br>Project</h1>
+  <div class="cr-bar">Creator | Comic Doom</div>
 
-      <div class="mascot-wrap">
-        <img
-          src="./images/miss-minutes-greeting.png"
-          alt="Miss Minutes waving"
-          class="mascot-img"
-        >
-      </div>
+  <main class="cr-main">
 
-      <div class="project-copy">
-        <p>
-          You’ve reached the end of the presentation. As a Marvel fan, I built this interactive guide to give visitors a clear, comprehensive breakdown of everything worth knowing before <em>Avengers: Doomsday</em>—serving as both a community resource and a space to sharpen my frontend craft.
-        </p>
-        <p>
-          Have thoughts on what could have been done differently or better?
-          <a href="mailto:your-email@example.com?subject=Avengers%20Doomsday%20Primer%20Feedback" class="feedback-link">Send over your suggestions</a>—feedback is always appreciated.
-        </p>
-      </div>
+    <section class="cr-intro" id="about">
+      <h1>About the Project</h1>
     </section>
 
-    <!-- Personal Bio -->
-    <section id="about" class="creator-section">
-      <h2 class="creator-heading">Hello, I’m Jeff Ian, here’s a bit about myself.</h2>
-      <p>
-        From a young age, I’ve loved digital media—whether it’s movies, comics, music, or video games. At the same time, traditional art like paintings and galleries has always piqued my interest. Driven by a desire to build things, I’ve taught myself the technical skills needed to bring my ideas to life.
-      </p>
-      <p>
-        To me, digital media is an unacknowledged form of art. Through my projects, I aim to showcase that perspective and share it with others—merging engineering ingenuity and creativity to turn ideas into real, interactive projects I can share with like-minded people.
-      </p>
+    <aside class="cr-hello">
+      <picture>
+        <source srcset="./images/miss-minutes-greeting-400.webp" type="image/webp">
+        <img src="./images/miss-minutes-greeting.png" width="1024" height="1024" alt="Miss Minutes, the cartoon clock mascot, waving hello" decoding="async">
+      </picture>
+      <div class="cr-hello__text">
+        <p>You’ve reached the end of the presentation. As a Marvel fan, I built this interactive guide to give visitors a clear, comprehensive breakdown of everything worth knowing before Avengers: Doomsday—serving as both a community resource and a space to sharpen my frontend craft.</p>
+        <p>Have thoughts on what could have been done differently or better? <a href="mailto:YOUR-EMAIL@example.com">Send over your suggestions</a>—feedback is always appreciated.</p>
+      </div>
+    </aside>
+
+    <section class="cr-bio">
+      <h2>Hello, I’m Jeff, here’s a bit about myself.</h2>
+      <p>From a young age, I’ve loved digital media—whether it’s movies, comics, music, or video games. At the same time, traditional art like paintings and galleries has always piqued my interest. Driven by a desire to build things, I teach  myself the technical skills needed to bring my ideas to life.</p>
+      <p>To me, digital media is an unacknowledged form of art. Through my projects, I aim to showcase that perspective and share it with others—merging ingenuity and creativity to turn ideas into real, interactive projects I can share with like-minded people.</p>
     </section>
 
-    <!-- Skills -->
-    <section id="resume" class="creator-section">
-      <h2 class="skills-subheading">Here’s what I can do</h2>
-      <div class="skills-row">
-        <div class="skill-group">
-          <strong>Programming:</strong> HTML, CSS, JS, React
-        </div>
-        <div class="skill-group">
-          <strong>Design:</strong> Figma, Web Design, UX/UI, Vibe Coding
-        </div>
+    <section class="cr-skills" id="resume" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Here’s what I can do</h2>
+      <div class="cr-skills__cols">
+        <p>Programming: HTML, CSS, JS, React</p>
+        <p>Design: Figma, Web Design, UX/UI, Vibe Coding</p>
       </div>
     </section>
 
-    <!-- Contact Links -->
-    <footer id="contacts" class="creator-footer">
-      <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:your-email@example.com">Email</a>
-      <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
-    </footer>
   </main>
+
+  <footer class="cr-foot" id="contacts">
+    <p class="cr-foot__lead">Let’s work together. Reach out:</p>
+    <nav class="cr-foot__links" aria-label="Contacts">
+      <a href="https://github.com/jeff-ian" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:gichurujeffian@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/jeff-ian-gichuru-b52641412" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </footer>
 
   <script type="module" src="./scripts/menu.js"></script>
 </body>

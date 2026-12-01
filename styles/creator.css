@@ -1,0 +1,184 @@
+/* Creator page: its own quiet, editorial look, separate from the comic pages.
+   Loaded after doom.css (which supplies the site menu), so it overrides the comic body styles. */
+
+.creator {
+  --cr-bg: #f5f2ea;
+  --cr-ink: #141414;
+  --cr-line: #dcd8cf;
+  --cr-muted: #8e8e8e;
+  --cr-pad: clamp(1rem, 4.5vw, 3.9rem);     /* side padding: 62px on a wide screen, 16px on a phone */
+  --cr-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --cr-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  gap: 0;
+  border: 0;
+  background: var(--cr-bg);
+  color: var(--cr-ink);
+  font-family: var(--cr-sans);
+}
+
+.creator a { color: inherit; }
+.creator a:focus-visible {
+  outline: 2px solid var(--cr-ink);
+  outline-offset: 3px;
+}
+
+/* Skip link: only visible when a keyboard user tabs to it. */
+.cr-skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 3000;
+  padding: 0.5rem 0.9rem;
+  background: var(--cr-ink);
+  color: var(--cr-bg) !important;
+}
+.cr-skip:focus { top: 1rem; }
+
+/* ---------- Top bar. The CONTENTS button from the site menu sits at its right end. ---------- */
+.cr-bar {
+  height: 3.9rem;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--cr-pad);
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+}
+.creator .header {
+  height: 3.9rem;
+  align-items: center;
+  padding-inline: var(--cr-pad);
+}
+.creator .contents-btn { align-self: center; }
+
+/* ---------- Content ---------- */
+.cr-main {
+  flex: 1;
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 2vw, 1.75rem) var(--cr-pad) clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    "intro hello"
+    "bio   bio"
+    "skills skills";
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: clamp(1.75rem, 4.2vw, 3.5rem);
+  align-items: start;
+}
+
+.cr-intro { grid-area: intro; scroll-margin-top: 5rem; }
+
+.creator h1,
+.creator h2 {
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.cr-intro h1 {
+  font-family: var(--cr-serif);
+  font-size: clamp(2.6rem, 6.7vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+}
+
+/* Miss Minutes and her note, top right. */
+.cr-hello {
+  grid-area: hello;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.3vw, 2rem);
+}
+.cr-hello img {
+  display: block;
+  width: clamp(6rem, 11.7vw, 10.5rem);
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  flex: none;
+}
+.cr-hello__text {
+  margin-top: clamp(0.25rem, 0.6vw, 0.5rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  line-height: 1.3;
+}
+.cr-hello__text p + p { margin-top: 1.1em; }
+.cr-hello__text a { text-decoration: underline; text-underline-offset: 3px; }
+
+.cr-bio { grid-area: bio; }
+.cr-bio h2 {
+  font-family: var(--cr-serif);
+  font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+.cr-bio p {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  line-height: 1.3;
+}
+.cr-bio p + p { margin-top: 1.3em; }
+
+.cr-skills { grid-area: skills; scroll-margin-top: 5rem; }
+.cr-skills h2 {
+  font-family: var(--cr-sans);
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  margin-bottom: clamp(0.6rem, 1.2vw, 1rem);
+}
+.cr-skills__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+}
+.cr-skills__cols p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+}
+
+/* ---------- Footer: a line saying what it is, then the links spread across the width. ---------- */
+.cr-foot {
+  scroll-margin-top: 5rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem) var(--cr-pad) 0;
+  border-top: 1px solid var(--cr-line);
+  color: var(--cr-muted);
+}
+.cr-foot__lead {
+  font-family: var(--cr-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--cr-ink);
+}
+.cr-foot__links {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 3.9rem;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+}
+.cr-foot a { text-decoration: none; padding: 0.4rem 0; }
+.cr-foot a:nth-child(1) { justify-self: start; }
+.cr-foot a:nth-child(3) { justify-self: end; }
+.cr-foot a:hover { color: var(--cr-ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Tablet and phone (up to 760px): one column, Miss Minutes under the heading. ---------- */
+@media (max-width: 760px) {
+  .cr-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "hello"
+      "bio"
+      "skills";
+  }
+}
+
+@media (max-width: 520px) {
+  .cr-hello { flex-direction: column; gap: 0.75rem; }
+  .cr-hello img { width: 6.5rem; }
+  .cr-skills__cols { grid-template-columns: minmax(0, 1fr); }
+}

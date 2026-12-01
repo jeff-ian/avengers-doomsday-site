@@ -7,8 +7,8 @@
   const DESKTOP_PREV_SCROLL_NEEDED = 180;
 
   // Mobile touch scroll/pull distance (tweak these two for phones)
-  const MOBILE_NEXT_SCROLL_NEEDED = 60;
-  const MOBILE_PREV_SCROLL_NEEDED = 60;
+  const MOBILE_NEXT_SCROLL_NEEDED = 30;
+  const MOBILE_PREV_SCROLL_NEEDED = 30;
 
   const PHONE_BREAKPOINT_PX = 768;
   const EDGE_TOLERANCE = 6;

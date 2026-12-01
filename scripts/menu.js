@@ -10,6 +10,7 @@ const MENU = [
     ['index.html#x-men', "X-Men's Gamble"],
     ['index.html#spiderman', "Spiderman's Spell"],
     ['index.html#wanda', "Wanda's Obsession"],
+    ['index.html#doom', "Doom's Reason"],
   ] },
   { label: 'TEAMS', href: 'teams.html' },
   { label: 'MEMORIAM', id: 'memoriam', links: [
@@ -20,11 +21,7 @@ const MENU = [
   ] },
   { label: 'THEATERS', href: 'theatres.html' },
   { label: 'PLAY', href: 'play.html' },
-  { label: 'CREATOR', id: 'creator', links: [
-    ['creator.html#about', 'About creator'],
-    ['creator.html#resume', 'Resume'],
-    ['creator.html#contacts', 'Contacts'],
-  ] },
+  { label: 'CREATOR', href: 'creator.html'},
 ];
 
 const currentPage = location.pathname.split('/').pop() || 'index.html';
