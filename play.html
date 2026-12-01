@@ -229,6 +229,16 @@
     }
   }
 
+  /* Refresh button: at least 44px tall on the screen. The modal is scaled down on phones (--ui-zoom),
+     so the sizes are divided by the zoom. */
+  #modal-refresh, #modal-creator {
+    min-height: calc(44px / var(--ui-zoom, 1));
+    min-width: calc(112px / var(--ui-zoom, 1));
+    padding: 0 calc(20px / var(--ui-zoom, 1));
+    font-size: calc(16px / var(--ui-zoom, 1));
+    touch-action: manipulation;
+  }
+
   /* ---- Site header + menu (inserted by ./scripts/menu.js, same as on the other pages) ---- */
   /* The header is a see-through strip over the canvas, so it must not block taps on the photos
      and stones underneath it. Only the CONTENTS button takes taps, and it gets a solid backing
@@ -381,16 +391,10 @@
             ">
           </div>
 
-          <button id="modal-refresh" type="button" style="
-          position:absolute;
-          bottom:1rem;
-          right:10%;
-          transform:translateX(-50%);
-          cursor:pointer;
-          outline: none;
-          background-color: none;
-          font-family: 'anime',sans-serif;
-          ">Refresh</button>
+          <div style="position:absolute; bottom:1rem; right:5%; display:flex; gap:0.5rem;">
+            <button id="modal-creator" type="button" style="cursor:pointer; outline:none; font-family:'anime',sans-serif;">Creator</button>
+            <button id="modal-refresh" type="button" style="cursor:pointer; outline:none; font-family:'anime',sans-serif;">Refresh</button>
+          </div>
 
         </div>
         
@@ -842,6 +846,18 @@
     place();
   });
 
+  // ---- The CONTENTS button becomes a CREATOR button that goes to the creator page ----
+  window.addEventListener('DOMContentLoaded', () => {
+    const old = document.querySelector('.contents-btn');
+    if (!old) return;
+    const btn = old.cloneNode(true);          // a copy has none of the menu's click handlers
+    btn.textContent = 'CREATOR';
+    btn.removeAttribute('aria-controls');
+    btn.removeAttribute('aria-expanded');
+    btn.addEventListener('click', () => { location.href = 'creator.html'; });
+    old.replaceWith(btn);
+  });
+
   // ---- Gift-tag instructions: pinned to the top-left of the visible screen, tap to dismiss ----
   (function setupHint() {
     const hint = document.getElementById('hint');
@@ -914,6 +930,8 @@
     const modal = document.getElementById('modal');
     // Refresh = new random layout, new hunt.
     document.getElementById('modal-refresh').addEventListener('click', () => location.reload());
+    // Creator = on to the last page.
+    document.getElementById('modal-creator').addEventListener('click', () => { location.href = 'creator.html'; });
     // Close by clicking the dimmed area outside the box, or by pressing Escape.
     modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });

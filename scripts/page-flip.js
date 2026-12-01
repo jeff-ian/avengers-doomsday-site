@@ -23,6 +23,16 @@ function layout(f) {
   f.ph = content + margin;
   page.style.minHeight = f.ph + "px";
 
+  // The last section does not turn: the page simply ends (page-next.js carries the reader on).
+  if (!next) {
+    wrap.style.height = f.ph + "px";
+    page.style.top = "0px";
+    page.style.transform = "none";
+    page.style.boxShadow = "none";
+    page.classList.remove("is-flipping");
+    return;
+  }
+
   wrap.style.height = f.ph + vh + HOLD + "px";
   page.style.top = vh - f.ph + "px";
   page.style.transformOrigin = `left ${f.ph - vh / 2}px`;
