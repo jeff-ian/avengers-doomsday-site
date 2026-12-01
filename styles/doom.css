@@ -1565,7 +1565,7 @@ main {
     width: 100%;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 5 / 4;
+    
     object-fit: cover;
   }
 
