@@ -1358,6 +1358,10 @@ main {
   .spot-mid { width: 10rem; }
   .countdown { font-size: clamp(1.5rem, 4.2vw, 3rem); gap: var(--space-1); }
   .comic-box--floating { width: auto; }
+
+  .cap-comic {
+    margin-bottom: 2rem;
+  }
 }
 
 /* ---------- Phone (up to 768px) ---------- */
